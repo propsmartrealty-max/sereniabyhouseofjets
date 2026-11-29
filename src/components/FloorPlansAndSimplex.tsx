@@ -177,7 +177,7 @@ export function FloorPlansAndSimplex({ onOpenEnquiry }: FloorPlansAndSimplexProp
                   <a
                     href={meta.whatsappHref}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/25 px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[#FAF7F2] hover:border-[#C8A464] hover:text-[#E2CB9E] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4 text-[#C8A464]" />

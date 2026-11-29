@@ -19,12 +19,15 @@ export function BookingFaqFooter({ onOpenEnquiry }: BookingFaqFooterProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [interest, setInterest] = useState(enquirySection.interestOptions[0] || '');
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
+    if (honeypot) return;
+    const cleanedPhone = phone.replace(/[\s\-()+]/g, '');
+    if (name.trim().length < 2 || cleanedPhone.length < 10) return;
     setSubmitted(true);
   };
 
@@ -136,7 +139,7 @@ export function BookingFaqFooter({ onOpenEnquiry }: BookingFaqFooterProps) {
                 <a
                   href={meta.whatsappHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/25 px-5 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:border-[#C8A464]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#C8A464]" />
@@ -166,6 +169,15 @@ export function BookingFaqFooter({ onOpenEnquiry }: BookingFaqFooterProps) {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    <input
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      className="hidden"
+                    />
                     <div className="flex items-center justify-between">
                       <h3 className="font-serif text-3xl font-medium">{enquirySection.formTitle}</h3>
                       <span className="text-[11px] uppercase tracking-wider text-[#0B3B3F] font-medium">
@@ -301,7 +313,7 @@ export function BookingFaqFooter({ onOpenEnquiry }: BookingFaqFooterProps) {
         <a
           href={meta.whatsappHref}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="flex items-center justify-center gap-1.5 py-3.5 border-r border-white/10"
         >
           <MessageCircle className="h-3.5 w-3.5 text-[#C8A464]" />

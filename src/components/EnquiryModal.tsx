@@ -13,6 +13,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [interest, setInterest] = useState(
     initialInterest || enquirySection.interestOptions[0] || ''
   );
@@ -39,7 +40,9 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
+    if (honeypot) return;
+    const cleanedPhone = phone.replace(/[\s\-()+]/g, '');
+    if (name.trim().length < 2 || cleanedPhone.length < 10) return;
     setSubmitted(true);
   };
 
@@ -87,7 +90,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
                 <a
                   href={meta.whatsappHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B3B3F] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#FAF7F2] hover:bg-[#145055]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#C8A464]" />
@@ -104,6 +107,15 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="hidden"
+              />
               <div>
                 <label className="block text-xs font-medium uppercase tracking-[0.14em] text-[#142021]/70 mb-1.5">
                   {enquirySection.nameLabel}
@@ -111,6 +123,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
                 <input
                   type="text"
                   required
+                  maxLength={80}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={enquirySection.namePlaceholder}

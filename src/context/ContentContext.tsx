@@ -26,10 +26,13 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return { ...DEFAULT_SITE_CONTENT, ...JSON.parse(saved) };
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object' && parsed.meta && parsed.hero) {
+          return { ...DEFAULT_SITE_CONTENT, ...parsed };
+        }
       }
     } catch {
-      // Ignore storage errors
+      // Ignore malformed storage
     }
     return DEFAULT_SITE_CONTENT;
   });

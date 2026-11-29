@@ -7,6 +7,13 @@ export function ContentStudioModal() {
     useDynamicContext();
   const [open, setOpen] = useState(false);
 
+  const isStudioEnabled =
+    import.meta.env.DEV ||
+    (typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('studio') === '1');
+
+  if (!isStudioEnabled) return null;
+
   const exportJson = () => {
     const blob = new Blob([JSON.stringify(content, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
