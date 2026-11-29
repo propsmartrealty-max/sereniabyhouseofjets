@@ -1,4 +1,6 @@
-https://www.sereniabyhouseofjets.in/* https://sereniabyhouseofjets.in/:splat 301
-http://www.sereniabyhouseofjets.in/* https://sereniabyhouseofjets.in/:splat 301
-http://sereniabyhouseofjets.in/* https://sereniabyhouseofjets.in/:splat 301
-https://sereniabyhouseofjets.pages.dev/* https://sereniabyhouseofjets.in/:splat 301
+# Host-level 301 canonical redirects (www, http, pages.dev -> https://sereniabyhouseofjets.in)
+# are enforced at the edge by functions/_middleware.ts.
+# SPA fallback routes to /index.html:
+/2-bhk-kiwale /index.html 200
+/3-bhk-kiwale /index.html 200
+/simplex-sky-villas /index.html 200

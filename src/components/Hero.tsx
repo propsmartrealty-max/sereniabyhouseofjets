@@ -25,6 +25,27 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl animate-fade-up">
+          {/* Semantic Breadcrumbs */}
+          <nav aria-label="Breadcrumb" className="mb-4 text-[11px] text-[#FAF7F2]/65">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <a href="#top" className="hover:text-[#E2CB9E] transition-colors">
+                  Pune
+                </a>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <a href="#location" className="hover:text-[#E2CB9E] transition-colors">
+                  Kiwale, Pimpri-Chinchwad
+                </a>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-[#E2CB9E] font-medium">
+                Serenia by House of Jets
+              </li>
+            </ol>
+          </nav>
+
           {/* Dynamic Buyer Profile Switcher */}
           <div className="mb-5 flex flex-wrap items-center gap-2">
             <span className="text-[10px] uppercase tracking-[0.2em] text-[#FAF7F2]/60 mr-1">
