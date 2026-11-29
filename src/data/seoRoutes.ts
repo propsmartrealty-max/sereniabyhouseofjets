@@ -236,4 +236,216 @@ export const SEO_ROUTES: SeoRouteData[] = [
       },
     ],
   },
+  {
+    path: '/flats-near-ravet-kiwale',
+    slug: 'flats-near-ravet-kiwale',
+    navLabel: 'Flats Near Ravet',
+    title: 'Flats Near Ravet & Kiwale, PCMC | Serenia by House of Jets',
+    metaDescription:
+      'Looking for 2 & 3 BHK flats in Ravet or Kiwale, PCMC? Discover Serenia by House of Jets (~1 km from Ravet) across 10 acres with 9 high-rise towers. MahaRERA PM1260002602794.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/flats-near-ravet-kiwale',
+    eyebrow: 'Ravet – Kiwale Micro-Market · PCMC',
+    h1: 'Luxury 2 & 3 BHK Flats Near Ravet, Pimpri-Chinchwad',
+    intro:
+      'Located just ~1 km from Ravet along the Mukai Chowk corridor, Serenia by House of Jets offers Ravet homebuyers a rare 10-acre gated township with 9 towers, vehicle-free podiums, and Tower C Sky Simplexes.',
+    heroImage: '/images/podium-garden.webp',
+    highlights: [
+      { label: 'Distance from Ravet', value: '~1 km' },
+      { label: 'Township Scale', value: '10 Acres · 9 Towers' },
+      { label: '2 & 3 BHK From', value: '₹95 Lakh*' },
+      { label: 'Simplex Collection', value: '4 & 6 BHK (Tower C)' },
+    ],
+    sections: [
+      {
+        heading: 'Why Ravet Buyers Are Upgrading to Serenia, Kiwale',
+        body: 'While most standalone projects inside Ravet sit on compact 1–2 acre plots, Serenia delivers 10 contiguous acres of landscaped podiums, a signature clubhouse, and multi-level covered parking just minutes away.',
+        bullets: [
+          '10-acre gated estate vs. cramped standalone Ravet towers',
+          'Direct Mumbai–Pune Expressway & BRT corridor access without internal bottlenecks',
+          '2 BHK (674–678 sq ft carpet) & 3 BHK (956–962 sq ft carpet) by Abhikalpan Architects',
+        ],
+      },
+      {
+        heading: 'Seamless Access Across Ravet, Nigdi & Akurdi',
+        body: 'Residents enjoy established schools, colleges, and retail high-streets in Ravet and Nigdi Pradhikaran while living inside Pimpri-Chinchwad’s tallest residential landmark.',
+        bullets: [
+          'Ravet (~1 km), Akurdi Railway Station (~5 km), Mukai Chowk (~2 mins)',
+          '3 basement levels + ground + podium parking (1 to 4 covered bays)',
+          'MahaRERA Registration: PM1260002602794',
+        ],
+      },
+    ],
+    recommendedInterest: '3 BHK Residence (₹1.35 – ₹1.40 Cr*)',
+    faqs: [
+      {
+        question: 'How close is Serenia by House of Jets to Ravet, PCMC?',
+        answer:
+          'Serenia is located in Kiwale near Mukai Chowk, approximately 1 km from Ravet, offering immediate access to Ravet’s schools, retail, and dining.',
+      },
+      {
+        question: 'What configurations are available near Ravet at Serenia?',
+        answer:
+          'Serenia offers 2 BHK (₹95 L–₹1 Cr*), 3 BHK (₹1.35–₹1.40 Cr*), and Tower C exclusive 2+2 (4 BHK) & 3+3 (6 BHK) dual-level Simplex homes.',
+      },
+    ],
+  },
+  {
+    path: '/luxury-flats-pcmc-chinchwad',
+    slug: 'luxury-flats-pcmc-chinchwad',
+    navLabel: 'PCMC & Chinchwad',
+    title: 'Luxury High-Rise Flats in PCMC & Chinchwad | Serenia by House of Jets',
+    metaDescription:
+      'Explore luxury 2, 3, 4 & 6 BHK high-rise residences in PCMC & Chinchwad at Serenia by House of Jets, Kiwale. 10-acre estate, tallest tower, MahaRERA PM1260002602794.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/luxury-flats-pcmc-chinchwad',
+    eyebrow: 'PCMC & Chinchwad Flagship · Pimpri-Chinchwad',
+    h1: 'Luxury High-Rise Living in Pimpri-Chinchwad (PCMC)',
+    intro:
+      'Setting a new architectural benchmark for Pimpri-Chinchwad and Chinchwad, Serenia by House of Jets brings celebrity-curated high-rise living, 18+ resort amenities, and dual-level Simplex sky villas to PCMC’s fastest-appreciating western corridor.',
+    heroImage: '/images/tower-garden-view.webp',
+    highlights: [
+      { label: 'Chinchwad Station', value: '~8 km' },
+      { label: 'Pimpri Metro', value: '~10 km' },
+      { label: 'Planned Residences', value: '1,800+ Homes' },
+      { label: 'Tower C Status', value: 'EOI Open' },
+    ],
+    sections: [
+      {
+        heading: 'Redefining Luxury Real Estate Across PCMC & Chinchwad',
+        body: 'Homebuyers across Pimpri, Chinchwad, Akurdi, and Nigdi seeking larger gated communities now look to Kiwale’s 10-acre Serenia masterplan for superior skyline views, EV-ready basements, and resort-grade clubhouses.',
+        bullets: [
+          'Tallest residential tower in the Kiwale–PCMC belt (Tower C)',
+          'Double-height entrance lobbies, high-speed elevators, and 3-tier security',
+          'Swimming pool, co-working lounge, amphitheatre, and indoor games suite',
+        ],
+      },
+      {
+        heading: 'Connected to PCMC’s Industrial, IT & Metro Spine',
+        body: 'With Pimpri Metro Station (~10 km), Chinchwad Railway Station (~8 km), and Akurdi (~5 km) nearby, Serenia links PCMC’s manufacturing and corporate hubs with Pune’s IT corridor.',
+        bullets: [
+          'Easy commute to Chinchwad, Bhosari, Talegaon, and Hinjewadi',
+          'Designed by Abhikalpan Architects & Planners, Pune',
+          'MahaRERA Registration: PM1260002602794',
+        ],
+      },
+    ],
+    recommendedInterest: '3 BHK Residence (₹1.35 – ₹1.40 Cr*)',
+    faqs: [
+      {
+        question: 'Why choose Serenia Kiwale for luxury flats in PCMC & Chinchwad?',
+        answer:
+          'Serenia offers a rare 10-acre gated township with 9 towers, Kiwale’s tallest tower (Tower C), dual-level 4 & 6 BHK Simplexes, and direct expressway connectivity within PCMC.',
+      },
+      {
+        question: 'How far is Serenia from Chinchwad and Pimpri Metro?',
+        answer:
+          'Chinchwad Railway Station is approximately 8 km away and Pimpri Metro Station is around 10 km from Serenia.',
+      },
+    ],
+  },
+  {
+    path: '/house-of-jets-pune',
+    slug: 'house-of-jets-pune',
+    navLabel: 'House of Jets Pune',
+    title: 'House of Jets Pune Real Estate | Jeetendra, Ekta & Tusshar Kapoor — Serenia',
+    metaDescription:
+      'Discover House of Jets Pune real estate by Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor & Shobha Kapoor (J-E-T-S). Explore Serenia in Kiwale, PCMC. MahaRERA PM1260002602794.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/house-of-jets-pune',
+    eyebrow: 'Promoter Pedigree · House of JETS',
+    h1: 'House of Jets Pune: Luxury Real Estate by the Kapoor Family',
+    intro:
+      'House of Jets (J-E-T-S — Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor) brings its signature standard of design, scale, and trust to Pune’s western corridor with Serenia at Kiwale, Pimpri-Chinchwad.',
+    heroImage: '/images/developers-ekta-tushar.webp',
+    highlights: [
+      { label: 'Brand Heritage', value: 'J · E · T · S' },
+      { label: 'Flagship Pune Project', value: 'Serenia, Kiwale' },
+      { label: 'Lead Architects', value: 'Abhikalpan, Pune' },
+      { label: 'MahaRERA ID', value: 'PM1260002602794' },
+    ],
+    sections: [
+      {
+        heading: 'The J-E-T-S Philosophy in Pune Real Estate',
+        body: 'Named after the initials of Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor, House of Jets focuses on landmark architectural scale, thoughtful hospitality, and enduring residential value.',
+        bullets: [
+          '10-acre masterplan with 9 high-rise towers and 1,800+ residences',
+          'Code-named Celebrity, Tower C introduces dual-level Simplexes on every floor',
+          'Transparent all-inclusive packages starting from ₹95 Lakh*',
+        ],
+      },
+      {
+        heading: 'Verified Governance & Architectural Precision',
+        body: 'Every residence at Serenia is planned by Abhikalpan Architects & Planners, Pune, and registered under MahaRERA No. PM1260002602794.',
+        bullets: [
+          'Dedicated relationship desk led by Rishabh (+91 74153 22403)',
+          'Full MahaRERA verification available on maharera.maharashtra.gov.in',
+          'Priority EOI window open for Tower C',
+        ],
+      },
+    ],
+    recommendedInterest: '2+2 Simplex (4 BHK · C Tower)',
+    faqs: [
+      {
+        question: 'Who is behind House of Jets in Pune?',
+        answer:
+          'House of Jets is the luxury real estate brand associated with Bollywood celebrities Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor (J-E-T-S).',
+      },
+      {
+        question: 'What is House of Jets’ flagship project in Pune?',
+        answer:
+          'Serenia by House of Jets in Kiwale, Pimpri-Chinchwad (near Mukai Chowk), spanning 10 acres with 2 BHK, 3 BHK, and Tower C Simplex residences.',
+      },
+    ],
+  },
+  {
+    path: '/flats-near-hinjewadi-expressway',
+    slug: 'flats-near-hinjewadi-expressway',
+    navLabel: 'Near Hinjewadi & Expressway',
+    title: 'Flats Near Hinjewadi IT Park & Mumbai–Pune Expressway | Serenia Kiwale',
+    metaDescription:
+      '2 & 3 BHK luxury flats 8–10 km from Hinjewadi IT Park and right at the Mumbai–Pune Expressway (NH 48) in Kiwale, PCMC. Serenia by House of Jets from ₹95 Lakh*.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/flats-near-hinjewadi-expressway',
+    eyebrow: 'IT Corridor & Expressway Living',
+    h1: 'Homes Minutes From the Expressway & Hinjewadi IT Park',
+    intro:
+      'Built for Pune’s tech professionals, founders, and weekend Mumbai commuters, Serenia sits right at the Kiwale entry of the Mumbai–Pune Expressway (NH 48) and just 8–10 km from Hinjewadi IT Park.',
+    heroImage: '/images/house-of-jets-banner.webp',
+    highlights: [
+      { label: 'Mumbai–Pune Expressway', value: 'At Kiwale' },
+      { label: 'Hinjewadi IT Park', value: '8 – 10 km' },
+      { label: 'Co-Working Lounge', value: 'On-Site Podium' },
+      { label: 'EV Charging', value: 'Covered Bays' },
+    ],
+    sections: [
+      {
+        heading: 'Designed for Hybrid Tech Professionals',
+        body: 'Skip long inner-city bottlenecks while keeping Hinjewadi Phase 1, 2, and 3 within a quick drive — and work seamlessly from Serenia’s dedicated co-working lounge on remote days.',
+        bullets: [
+          'Executive co-working pods and high-speed connected clubhouse spaces',
+          'EV charging infrastructure provisioned across covered parking levels',
+          'Strong rental yield and capital appreciation along the NH 48 growth spine',
+        ],
+      },
+      {
+        heading: 'Effortless Weekend Getaways & Mumbai Commutes',
+        body: 'Direct access to the Mumbai–Pune Expressway puts Lonavala, Navi Mumbai, and Mumbai within smooth reach right from Mukai Chowk.',
+        bullets: [
+          '2 BHK (₹95 L–₹1 Cr*) & 3 BHK (₹1.35–₹1.40 Cr*) all-inclusive',
+          '10-acre gated estate with 24x7 3-tier security',
+          'MahaRERA Registration: PM1260002602794',
+        ],
+      },
+    ],
+    recommendedInterest: '2 BHK Residence (₹95 L – ₹1 Cr*)',
+    faqs: [
+      {
+        question: 'How long is the commute from Serenia Kiwale to Hinjewadi IT Park?',
+        answer:
+          'Hinjewadi IT Park is approximately 8 to 10 km from Serenia via the western corridor, making it an easy daily commute.',
+      },
+      {
+        question: 'Is Serenia ideal for Mumbai–Pune Expressway commuters and NRI investors?',
+        answer:
+          'Yes. Its immediate NH 48 access at Kiwale, House of Jets brand pedigree, and 10-acre township scale make it highly attractive for both end-users and investors.',
+      },
+    ],
+  },
 ];

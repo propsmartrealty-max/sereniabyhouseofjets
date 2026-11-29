@@ -23,31 +23,26 @@ function escapeAttr(str) {
 for (const route of SEO_ROUTES) {
   let html = templateHtml;
 
-  // Update <title>
   html = html.replace(
     /<title>[\s\S]*?<\/title>/,
     `<title>${escapeAttr(route.title)}</title>`
   );
 
-  // Update meta description
   html = html.replace(
     /<meta\s+name="description"[\s\S]*?\/>/,
     `<meta name="description" content="${escapeAttr(route.metaDescription)}" />`
   );
 
-  // Update canonical
   html = html.replace(
     /<link\s+rel="canonical"[^>]*>/,
     `<link rel="canonical" href="${route.canonicalUrl}" />`
   );
 
-  // Update hreflang
   html = html.replace(
     /<link\s+rel="alternate"\s+hreflang="en-IN"[^>]*>/,
     `<link rel="alternate" hreflang="en-IN" href="${route.canonicalUrl}" />`
   );
 
-  // Update og:url & og:title & og:description
   html = html.replace(
     /<meta\s+property="og:url"[^>]*>/,
     `<meta property="og:url" content="${route.canonicalUrl}" />`
@@ -61,7 +56,58 @@ for (const route of SEO_ROUTES) {
     `<meta property="og:description" content="${escapeAttr(route.metaDescription)}" />`
   );
 
-  // Update <noscript> fallback for first-pass crawler HTML
+  // Inject route-specific BreadcrumbList + FAQPage JSON-LD
+  const routeSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${route.canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Serenia by House of Jets',
+            item: 'https://sereniabyhouseofjets.in/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: route.navLabel,
+            item: route.canonicalUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${route.canonicalUrl}#webpage`,
+        url: route.canonicalUrl,
+        name: route.title,
+        description: route.metaDescription,
+        isPartOf: { '@id': 'https://sereniabyhouseofjets.in/#website' },
+        breadcrumb: { '@id': `${route.canonicalUrl}#breadcrumb` },
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${route.canonicalUrl}#faq`,
+        mainEntity: route.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      },
+    ],
+  };
+
+  html = html.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">\n${JSON.stringify(routeSchema, null, 2)}\n    </script>`
+  );
+
   const noscriptBlock = `<noscript>
         <main style="max-width:860px;margin:40px auto;padding:24px;font-family:sans-serif;line-height:1.6;">
           <h1>${escapeAttr(route.h1)}</h1>
