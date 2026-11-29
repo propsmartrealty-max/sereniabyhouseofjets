@@ -1,0 +1,109 @@
+import { ArrowUpRight, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
+import { useDynamicContext } from '../context/ContentContext';
+
+interface HeroProps {
+  onOpenEnquiry: (interest?: string) => void;
+}
+
+export function Hero({ onOpenEnquiry }: HeroProps) {
+  const { content, activePersona, setPersonaId } = useDynamicContext();
+  const { hero, meta } = content;
+
+  return (
+    <section
+      id="top"
+      className="relative min-h-[92vh] flex items-end pb-14 pt-28 sm:pt-36 overflow-hidden bg-[#07272A]"
+    >
+      <img
+        src={hero.backgroundImage}
+        alt={`${meta.fullTitle} — ${meta.locationShort}`}
+        className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-[#07272A] via-[#07272A]/65 to-[#07272A]/35" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#07272A]/92 via-[#07272A]/50 to-transparent" />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl animate-fade-up">
+          {/* Dynamic Buyer Profile Switcher */}
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#FAF7F2]/60 mr-1">
+              Tailor View:
+            </span>
+            {hero.personas.map((p) => {
+              const active = p.id === activePersona.id;
+              return (
+                <button
+                  key={p.id}
+                  onClick={() => setPersonaId(p.id)}
+                  className={`rounded-full px-3.5 py-1 text-[11px] font-medium tracking-wider transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#C8A464] text-[#07272A] shadow-sm'
+                      : 'border border-white/20 bg-white/5 text-[#FAF7F2]/80 hover:border-[#C8A464]/60'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A464]/50 bg-[#07272A]/80 backdrop-blur-md px-4 py-1.5 mb-5">
+            <Sparkles className="h-3.5 w-3.5 text-[#C8A464]" />
+            <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#E2CB9E]">
+              {activePersona.eyebrow}
+            </span>
+          </div>
+
+          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.06] tracking-tight text-[#FAF7F2]">
+            {activePersona.headlinePrefix} <br className="hidden sm:block" />
+            <span className="text-[#E2CB9E] italic font-normal">{activePersona.headlineAccent}</span>
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#FAF7F2]/85 font-light">
+            {activePersona.description}
+          </p>
+
+          <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-[#FAF7F2]/80">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-[#C8A464]" />
+              {hero.locationBadge}
+            </span>
+            <span className="text-white/25">|</span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#C8A464]" />
+              {hero.reraBadgePrefix}: {meta.reraNumber}
+            </span>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <button
+              onClick={() => onOpenEnquiry(activePersona.recommendedConfig)}
+              className="inline-flex items-center gap-2 rounded-full bg-[#C8A464] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#07272A] hover:bg-[#E2CB9E] transition-all shadow-lg shadow-black/25 cursor-pointer"
+            >
+              <span>{activePersona.ctaLabel}</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+            <a
+              href="#floor-plans"
+              className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/35 bg-white/5 backdrop-blur-sm px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:border-[#C8A464] hover:text-[#E2CB9E] transition-all"
+            >
+              <span>{hero.secondaryCta}</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-[#C8A464]/25 bg-[#C8A464]/20 backdrop-blur-md">
+          {hero.metrics.map((metric) => (
+            <div key={metric.label} className="bg-[#07272A]/85 px-6 py-5">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#C8A464]">{metric.label}</p>
+              <p className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#FAF7F2]">
+                {metric.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jost";
+  src: url("/fonts/jost-variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-emerald-deep: #07272a;
+  --color-emerald-brand: #0b3b3f;
+  --color-emerald-muted: #145055;
+  --color-gold-brand: #c8a464;
+  --color-gold-light: #e2cb9e;
+  --color-ivory: #faf7f2;
+  --color-ivory-warm: #f3ede2;
+  --color-ink: #142021;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #faf7f2;
+    color: #142021;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle architectural grid background */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(200, 164, 100, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 164, 100, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Smooth fade-in-up utility */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hide scrollbars cleanly where desired */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
