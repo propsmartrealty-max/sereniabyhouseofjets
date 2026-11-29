@@ -1,11 +1,3 @@
 # Host-level 301 canonical redirects (www, http, pages.dev -> https://sereniabyhouseofjets.in)
 # are enforced at the edge by functions/_middleware.ts.
-# SPA fallback routes to /index.html:
-/2-bhk-kiwale /index.html 200
-/3-bhk-kiwale /index.html 200
-/simplex-sky-villas /index.html 200
-/kiwale-connectivity-guide /index.html 200
-/flats-near-ravet-kiwale /index.html 200
-/luxury-flats-pcmc-chinchwad /index.html 200
-/house-of-jets-pune /index.html 200
-/flats-near-hinjewadi-expressway /index.html 200
+# Pre-rendered static routes exist in dist/<slug>/index.html, so no rewrite overrides are needed here.

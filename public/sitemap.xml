@@ -1,47 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://sereniabyhouseofjets.in/</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://sereniabyhouseofjets.in/images/aerial-view.webp</image:loc>
+      <image:title>Serenia by House of Jets 10-Acre Masterplan, Kiwale, Pimpri-Chinchwad</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sereniabyhouseofjets.in/images/podium-garden.webp</image:loc>
+      <image:title>Serenia Kiwale Landscaped Podium Garden</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://sereniabyhouseofjets.in/images/tower-garden-view.webp</image:loc>
+      <image:title>Serenia Tower C Signature High-Rise Elevation</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sereniabyhouseofjets.in/2-bhk-kiwale</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sereniabyhouseofjets.in/images/plans/2bhk-746-compact.webp</image:loc>
+      <image:title>2 BHK Floor Plan 746 sq ft — Serenia Kiwale</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sereniabyhouseofjets.in/3-bhk-kiwale</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sereniabyhouseofjets.in/images/plans/3bhk-1036-compact.webp</image:loc>
+      <image:title>3 BHK Floor Plan 1036 sq ft — Serenia Kiwale</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sereniabyhouseofjets.in/simplex-sky-villas</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sereniabyhouseofjets.in/images/plans/typical-floor-plan-c-tower.webp</image:loc>
+      <image:title>Tower C Typical Floorplate — Serenia Sky Simplexes</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sereniabyhouseofjets.in/kiwale-connectivity-guide</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sereniabyhouseofjets.in/flats-near-ravet-kiwale</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sereniabyhouseofjets.in/luxury-flats-pcmc-chinchwad</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://sereniabyhouseofjets.in/house-of-jets-pune</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sereniabyhouseofjets.in/images/developers-ekta-tushar.webp</image:loc>
+      <image:title>House of Jets Promoters — Ekta Kapoor and Tusshar Kapoor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sereniabyhouseofjets.in/flats-near-hinjewadi-expressway</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
