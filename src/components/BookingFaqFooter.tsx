@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { SEO_ROUTES } from '../data/seoRoutes';
+import { Reveal } from './Reveal';
 
 interface BookingFaqFooterProps {
   onOpenEnquiry: (interest?: string) => void;
@@ -47,17 +48,29 @@ export function BookingFaqFooter({ onOpenEnquiry, onNavigate }: BookingFaqFooter
             <p className="mt-3 text-base text-[#142021]/75">{bookingSection.subtitle}</p>
           </div>
 
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {bookingSection.steps.map((s) => (
-              <div
-                key={s.step}
-                className="rounded-2xl border border-[#0B3B3F]/12 bg-white p-7 shadow-xs"
-              >
-                <span className="font-serif text-4xl font-semibold text-[#C8A464]">{s.step}</span>
-                <h3 className="mt-4 font-serif text-2xl font-medium text-[#142021]">{s.title}</h3>
-                <p className="mt-2 text-sm text-[#142021]/70 leading-relaxed">{s.description}</p>
-              </div>
-            ))}
+          <div className="relative mt-12">
+            {/* Desktop connecting timeline line */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-gradient-to-r from-[#C8A464]/20 via-[#C8A464]/70 to-[#C8A464]/20"
+            />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
+              {bookingSection.steps.map((s, idx) => (
+                <Reveal key={s.step} delayMs={idx * 90}>
+                  <div className="group h-full rounded-2xl border border-[#0B3B3F]/12 bg-white p-7 shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:border-[#C8A464]/60 transition-all duration-300">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#07272A] font-serif text-xl font-semibold text-[#E2CB9E] group-hover:bg-[#C8A464] group-hover:text-[#07272A] transition-colors">
+                      {s.step}
+                    </span>
+                    <h3 className="mt-5 font-serif text-2xl font-medium text-[#142021]">
+                      {s.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#142021]/70 leading-relaxed">
+                      {s.description}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>

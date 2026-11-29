@@ -10,6 +10,7 @@ import { BookingFaqFooter } from './components/BookingFaqFooter';
 import { EnquiryModal } from './components/EnquiryModal';
 import { ContentStudioModal } from './components/ContentStudioModal';
 import { SeoLandingPage } from './components/SeoLandingPage';
+import { ScrollProgress } from './components/ScrollProgress';
 import { SEO_ROUTES } from './data/seoRoutes';
 
 const HOME_TITLE = 'Serenia at Kiwale — High-Rise Residences & Sky Simplexes by House of Jets';
@@ -69,6 +70,7 @@ export function App() {
   return (
     <ContentProvider>
       <div className="min-h-screen bg-[#FAF7F2] text-[#142021]">
+        <ScrollProgress />
         <Navbar onOpenEnquiry={handleOpenEnquiry} />
         <main>
           {activeRoute ? (

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MapPin, ShieldCheck, ExternalLink, Navigation } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
+import { Reveal } from './Reveal';
 
 interface DeveloperAndLocationProps {
   onOpenEnquiry: (interest?: string) => void;
@@ -20,13 +21,13 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
       <section id="about" className="py-20 sm:py-28 bg-[#FAF7F2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-3xl border border-[#C8A464]/30 shadow-xl bg-[#07272A]">
+            <Reveal direction="left" className="lg:col-span-6">
+              <div className="group relative overflow-hidden rounded-3xl border border-[#C8A464]/30 shadow-xl bg-[#07272A]">
                 <img
                   src={developerSection.image}
                   alt={developerSection.imageCaption}
                   loading="lazy"
-                  className="w-full aspect-[4/3] object-cover"
+                  className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07272A] via-[#07272A]/80 to-transparent p-6 text-[#FAF7F2]">
                   <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8A464]">
@@ -37,9 +38,9 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
                   </p>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6">
+            <Reveal direction="right" className="lg:col-span-6">
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#0B3B3F]">
                 {developerSection.eyebrow}
               </p>
@@ -51,12 +52,13 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
               </p>
 
               <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {developerSection.pillars.map((pillar) => (
+                {developerSection.pillars.map((pillar, idx) => (
                   <div
                     key={pillar.letter}
-                    className="rounded-2xl border border-[#0B3B3F]/12 bg-white p-4 text-center shadow-xs"
+                    style={{ transitionDelay: `${idx * 60}ms` }}
+                    className="group rounded-2xl border border-[#0B3B3F]/12 bg-white p-4 text-center shadow-xs hover:-translate-y-1 hover:border-[#C8A464]/60 hover:shadow-md transition-all duration-300"
                   >
-                    <span className="font-serif text-3xl font-semibold text-[#C8A464] block">
+                    <span className="font-serif text-3xl font-semibold text-[#C8A464] block group-hover:scale-110 transition-transform">
                       {pillar.letter}
                     </span>
                     <p className="mt-1 text-xs font-semibold text-[#142021]">{pillar.name}</p>
@@ -87,7 +89,7 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -95,7 +97,7 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
       <section id="location" className="py-20 sm:py-28 bg-[#07272A] text-[#FAF7F2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-5">
+            <Reveal direction="left" className="lg:col-span-5">
               <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#C8A464]">
                 {locationSection.eyebrow}
               </p>
@@ -120,7 +122,7 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
               <div className="mt-8 flex flex-wrap gap-3">
                 <button
                   onClick={() => onOpenEnquiry(`Site Visit · ${meta.locationShort}`)}
-                  className="rounded-full bg-[#C8A464] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#07272A] hover:bg-[#E2CB9E] transition-colors cursor-pointer"
+                  className="btn-shimmer rounded-full bg-[#C8A464] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#07272A] hover:bg-[#E2CB9E] transition-colors cursor-pointer"
                 >
                   {locationSection.siteVisitCta}
                 </button>
@@ -134,17 +136,17 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-7">
+            <Reveal direction="right" className="lg:col-span-7">
               <div className="inline-flex flex-wrap gap-2 rounded-full bg-white/5 p-1.5 border border-white/10 mb-5">
                 {locationSection.filters.map((f) => (
                   <button
                     key={f}
                     onClick={() => setLocFilter(f)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                    className={`rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.1em] transition-all cursor-pointer ${
                       locFilter === f
-                        ? 'bg-[#C8A464] text-[#07272A]'
+                        ? 'bg-[#C8A464] text-[#07272A] scale-[1.03]'
                         : 'text-[#FAF7F2]/75 hover:text-[#FAF7F2]'
                     }`}
                   >
@@ -157,14 +159,17 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
                 {visibleConnectivity.map((item) => (
                   <div
                     key={item.place}
-                    className={`rounded-2xl border p-5 flex items-center justify-between gap-4 ${
+                    className={`rounded-2xl border p-5 flex items-center justify-between gap-4 hover:-translate-y-1 transition-all duration-300 ${
                       item.highlight
-                        ? 'border-[#C8A464]/45 bg-[#0B3B3F]'
-                        : 'border-white/10 bg-white/[0.04]'
+                        ? 'border-[#C8A464]/45 bg-[#0B3B3F] shadow-lg'
+                        : 'border-white/10 bg-white/[0.04] hover:border-[#C8A464]/40'
                     }`}
                   >
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#C8A464]">
+                      <p className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-[#C8A464]">
+                        {item.highlight && (
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#C8A464] animate-pulse" />
+                        )}
                         {item.category}
                       </p>
                       <h3 className="mt-1 font-medium text-sm sm:text-base text-[#FAF7F2]">
@@ -178,7 +183,7 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
                 ))}
               </div>
               <p className="mt-4 text-xs text-[#FAF7F2]/55">{locationSection.distanceNote}</p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
