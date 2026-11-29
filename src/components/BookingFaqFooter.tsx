@@ -8,12 +8,14 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
+import { SEO_ROUTES } from '../data/seoRoutes';
 
 interface BookingFaqFooterProps {
   onOpenEnquiry: (interest?: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
-export function BookingFaqFooter({ onOpenEnquiry }: BookingFaqFooterProps) {
+export function BookingFaqFooter({ onOpenEnquiry, onNavigate }: BookingFaqFooterProps) {
   const { meta, navigation, bookingSection, faqSection, enquirySection, footer } = useSiteContent();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [name, setName] = useState('');
@@ -290,6 +292,28 @@ export function BookingFaqFooter({ onOpenEnquiry }: BookingFaqFooterProps) {
                 </a>
               ))}
             </div>
+          </div>
+
+          {/* Dedicated SEO Guides & Configuration Links */}
+          <div className="py-6 border-b border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+            <span className="uppercase tracking-[0.18em] text-[#C8A464] text-[10px]">
+              Residence Guides:
+            </span>
+            {SEO_ROUTES.map((route) => (
+              <a
+                key={route.path}
+                href={route.path}
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate(route.path);
+                  }
+                }}
+                className="text-[#FAF7F2]/75 hover:text-[#E2CB9E] transition-colors"
+              >
+                {route.navLabel}
+              </a>
+            ))}
           </div>
 
           <div className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[#FAF7F2]/55">
