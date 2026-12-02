@@ -1,3 +1,11 @@
 # Host-level 301 canonical redirects (www, http, pages.dev -> https://sereniabyhouseofjets.in)
 # are enforced at the edge by functions/_middleware.ts.
-# Pre-rendered static routes exist in dist/<slug>/index.html, so no rewrite overrides are needed here.
+# Legacy non-branded SEO paths 301-redirect to Serenia by House of Jets URLs:
+/2-bhk-kiwale /serenia-2-bhk-kiwale 301
+/3-bhk-kiwale /serenia-3-bhk-kiwale 301
+/simplex-sky-villas /serenia-sky-villas-simplex 301
+/kiwale-connectivity-guide /serenia-kiwale-location 301
+/flats-near-ravet-kiwale /serenia-near-ravet-kiwale 301
+/luxury-flats-pcmc-chinchwad /serenia-luxury-residences-pcmc 301
+/house-of-jets-pune /serenia-by-house-of-jets 301
+/flats-near-hinjewadi-expressway /serenia-near-hinjewadi-expressway 301

@@ -112,7 +112,7 @@ for (const route of SEO_ROUTES) {
         <main style="max-width:860px;margin:40px auto;padding:24px;font-family:sans-serif;line-height:1.6;">
           <h1>${escapeAttr(route.h1)}</h1>
           <p>${escapeAttr(route.intro)}</p>
-          <p>MahaRERA Registration: PM1260002602794 | Call: +91 74153 22403</p>
+          <p>MahaRERA Registration: PM1260002602794 | Call: +91 77440 09295</p>
         </main>
       </noscript>`;
   html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscriptBlock);

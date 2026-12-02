@@ -4,9 +4,10 @@ import { useSiteContent } from '../context/ContentContext';
 
 interface NavbarProps {
   onOpenEnquiry: (interest?: string) => void;
+  onNavigate: (path: string) => void;
 }
 
-export function Navbar({ onOpenEnquiry }: NavbarProps) {
+export function Navbar({ onOpenEnquiry, onNavigate }: NavbarProps) {
   const { meta, navigation } = useSiteContent();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -27,7 +28,14 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Logo kept cleanly outside the pill */}
-        <a href="#top" className="flex items-center gap-3.5 group shrink-0">
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
+          className="flex items-center gap-3.5 group shrink-0"
+        >
           <img
             src={meta.logoLight}
             alt={meta.fullTitle}
@@ -52,6 +60,10 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(link.href);
+              }}
               className="whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#FAF7F2]/85 hover:bg-white/10 hover:text-[#E2CB9E] transition-all"
             >
               {link.label}
@@ -92,7 +104,11 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileOpen(false);
+                  onNavigate(link.href);
+                }}
                 className="text-sm uppercase tracking-[0.14em] text-[#FAF7F2]/90 hover:text-[#C8A464] py-2 border-b border-white/10"
               >
                 {link.label}

@@ -9,40 +9,40 @@
     "reraUrl": "https://maharera.maharashtra.gov.in/",
     "architect": "Abhikalpan Architects & Planners, Pune",
     "relationshipManager": "Rishabh",
-    "phone": "+91 74153 22403",
-    "phoneHref": "tel:+917415322403",
-    "whatsappHref": "https://wa.me/917415322403?text=Hello%20Rishabh%2C%20I%20would%20like%20to%20schedule%20a%20private%20briefing%20for%20Serenia%20at%20Kiwale.",
+    "phone": "+91 77440 09295",
+    "phoneHref": "tel:+917744009295",
+    "whatsappHref": "https://wa.me/917744009295?text=Hello%20Rishabh%2C%20I%20would%20like%20to%20schedule%20a%20private%20briefing%20for%20Serenia%20at%20Kiwale.",
     "logoLight": "/images/logo/mark-light-sm.png"
   },
   "navigation": {
     "links": [
       {
         "label": "Design",
-        "href": "#highlights"
+        "href": "/design"
       },
       {
         "label": "Homes",
-        "href": "#configurations"
+        "href": "/homes"
       },
       {
         "label": "Plans",
-        "href": "#floor-plans"
+        "href": "/plans"
       },
       {
         "label": "Sky Villas",
-        "href": "#simplex"
+        "href": "/sky-villas"
       },
       {
         "label": "Podium",
-        "href": "#amenities"
+        "href": "/podium"
       },
       {
         "label": "Neighbourhood",
-        "href": "#location"
+        "href": "/neighbourhood"
       },
       {
         "label": "Queries",
-        "href": "#faq"
+        "href": "/queries"
       }
     ],
     "ctaLabel": "Private Briefing",

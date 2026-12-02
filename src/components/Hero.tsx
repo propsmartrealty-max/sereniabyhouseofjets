@@ -3,6 +3,7 @@ import { useDynamicContext } from '../context/ContentContext';
 
 interface HeroProps {
   onOpenEnquiry: (interest?: string) => void;
+  onNavigate: (path: string) => void;
 }
 
 const MARQUEE_ITEMS = [
@@ -17,7 +18,7 @@ const MARQUEE_ITEMS = [
   'MAHARERA PM1260002602794',
 ];
 
-export function Hero({ onOpenEnquiry }: HeroProps) {
+export function Hero({ onOpenEnquiry, onNavigate }: HeroProps) {
   const { content, activePersona, setPersonaId } = useDynamicContext();
   const { hero, meta } = content;
 
@@ -42,13 +43,27 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
             <nav aria-label="Breadcrumb" className="mb-4 text-[11px] text-[#FAF7F2]/65">
               <ol className="flex flex-wrap items-center gap-1.5">
                 <li>
-                  <a href="#top" className="hover:text-[#E2CB9E] transition-colors">
+                  <a
+                    href="/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/');
+                    }}
+                    className="hover:text-[#E2CB9E] transition-colors"
+                  >
                     Pune
                   </a>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <a href="#location" className="hover:text-[#E2CB9E] transition-colors">
+                  <a
+                    href="/neighbourhood"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/neighbourhood');
+                    }}
+                    className="hover:text-[#E2CB9E] transition-colors"
+                  >
                     Kiwale, Pimpri-Chinchwad
                   </a>
                 </li>
@@ -124,7 +139,11 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
                 <ArrowUpRight className="h-4 w-4" />
               </button>
               <a
-                href="#floor-plans"
+                href="/plans"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/plans');
+                }}
                 className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/35 bg-white/5 backdrop-blur-sm px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#FAF7F2] hover:border-[#C8A464] hover:text-[#E2CB9E] hover:-translate-y-0.5 transition-all"
               >
                 <span>{hero.secondaryCta}</span>
@@ -150,7 +169,11 @@ export function Hero({ onOpenEnquiry }: HeroProps) {
 
           <div className="mt-6 hidden sm:flex justify-center">
             <a
-              href="#highlights"
+              href="/design"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/design');
+              }}
               aria-label="Scroll to explore"
               className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[#FAF7F2]/55 hover:text-[#E2CB9E] transition-colors animate-float-slow"
             >

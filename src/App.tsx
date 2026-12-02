@@ -17,9 +17,29 @@ const HOME_TITLE = 'Serenia at Kiwale — High-Rise Residences & Sky Simplexes b
 const HOME_DESC =
   'Ten acres of elevated living in Kiwale, Pimpri-Chinchwad. Explore 2 & 3 BHK residences and dual-level Tower C Simplex homes by House of Jets. MahaRERA PM1260002602794.';
 
+const SECTION_ROUTES: Record<string, string> = {
+  '/design': 'highlights',
+  '/homes': 'configurations',
+  '/plans': 'floor-plans',
+  '/sky-villas': 'simplex',
+  '/podium': 'amenities',
+  '/neighbourhood': 'location',
+  '/queries': 'faq',
+  '/enquire': 'enquire',
+};
+
 function normalizePath(p: string) {
   if (p.length > 1 && p.endsWith('/')) return p.slice(0, -1);
   return p || '/';
+}
+
+function scrollToSection(sectionId: string) {
+  window.setTimeout(() => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 60);
 }
 
 export function App() {
@@ -30,7 +50,19 @@ export function App() {
   );
 
   useEffect(() => {
-    const onPopState = () => setCurrentPath(normalizePath(window.location.pathname));
+    if (window.location.hash) {
+      window.history.replaceState({}, '', normalizePath(window.location.pathname));
+    }
+    const initialSection = SECTION_ROUTES[currentPath];
+    if (initialSection) {
+      scrollToSection(initialSection);
+    }
+    const onPopState = () => {
+      const next = normalizePath(window.location.pathname);
+      setCurrentPath(next);
+      const section = SECTION_ROUTES[next];
+      if (section) scrollToSection(section);
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
@@ -58,6 +90,11 @@ export function App() {
     if (clean !== currentPath) {
       window.history.pushState({}, '', clean);
       setCurrentPath(clean);
+    }
+    const section = SECTION_ROUTES[clean];
+    if (section) {
+      scrollToSection(section);
+    } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -71,7 +108,7 @@ export function App() {
     <ContentProvider>
       <div className="min-h-screen bg-[#FAF7F2] text-[#142021]">
         <ScrollProgress />
-        <Navbar onOpenEnquiry={handleOpenEnquiry} />
+        <Navbar onOpenEnquiry={handleOpenEnquiry} onNavigate={navigate} />
         <main>
           {activeRoute ? (
             <SeoLandingPage
@@ -81,7 +118,7 @@ export function App() {
             />
           ) : (
             <>
-              <Hero onOpenEnquiry={handleOpenEnquiry} />
+              <Hero onOpenEnquiry={handleOpenEnquiry} onNavigate={navigate} />
               <HighlightsAndPricing onOpenEnquiry={handleOpenEnquiry} />
               <FloorPlansAndSimplex onOpenEnquiry={handleOpenEnquiry} />
               <AmenitiesAndGallery />

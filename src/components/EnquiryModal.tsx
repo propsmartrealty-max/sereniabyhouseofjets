@@ -1,6 +1,7 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { X, CheckCircle2, Phone, MessageCircle, ShieldCheck } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
+import { submitEnquiry } from '../utils/submitEnquiry';
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -18,6 +19,8 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
     initialInterest || enquirySection.interestOptions[0] || ''
   );
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialInterest) {
@@ -38,16 +41,34 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (honeypot) return;
-    const cleanedPhone = phone.replace(/[\s\-()+]/g, '');
-    if (name.trim().length < 2 || cleanedPhone.length < 10) return;
+    if (submitting) return;
+    setError(null);
+    setSubmitting(true);
+
+    const result = await submitEnquiry({
+      name,
+      phone,
+      email,
+      interest,
+      honeypot,
+      source: 'Enquiry Modal',
+    });
+
+    setSubmitting(false);
+    if (result.ignored) return;
+    if (!result.ok) {
+      setError(result.error || 'Unable to submit your enquiry.');
+      return;
+    }
     setSubmitted(true);
   };
 
   const resetAndClose = () => {
     setSubmitted(false);
+    setSubmitting(false);
+    setError(null);
     setName('');
     setPhone('');
     setEmail('');
@@ -179,11 +200,21 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
                 </select>
               </div>
 
+              {error && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700"
+                >
+                  {error}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="w-full rounded-full bg-[#0B3B3F] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#145055] transition-colors cursor-pointer"
+                disabled={submitting}
+                className="w-full rounded-full bg-[#0B3B3F] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#145055] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {enquirySection.modalSubmitLabel}
+                {submitting ? 'Submitting...' : enquirySection.modalSubmitLabel}
               </button>
 
               <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#142021]/60 pt-1">

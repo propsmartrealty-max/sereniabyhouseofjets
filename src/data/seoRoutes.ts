@@ -22,13 +22,13 @@ export interface SeoRouteData {
 
 export const SEO_ROUTES: SeoRouteData[] = [
   {
-    path: '/2-bhk-kiwale',
-    slug: '2-bhk-kiwale',
-    navLabel: '2 BHK in Kiwale',
-    title: '2 BHK Flats in Kiwale, Pimpri-Chinchwad | Serenia by House of Jets',
+    path: '/serenia-2-bhk-kiwale',
+    slug: 'serenia-2-bhk-kiwale',
+    navLabel: 'Serenia 2 BHK',
+    title: 'Serenia by House of Jets — 2 BHK Residences in Kiwale, Pune',
     metaDescription:
       'Explore 2 BHK residences at Serenia by House of Jets, Kiwale (674–678 sq ft RERA carpet, ₹95 L–₹1 Cr* all-in). Near Mukai Chowk, Pimpri-Chinchwad. MahaRERA PM1260002602794.',
-    canonicalUrl: 'https://sereniabyhouseofjets.in/2-bhk-kiwale',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-2-bhk-kiwale',
     eyebrow: '2 BHK Collection · Kiwale, Pimpri-Chinchwad',
     h1: '2 BHK Luxury Residences in Kiwale, Near Mukai Chowk',
     intro:
@@ -76,13 +76,13 @@ export const SEO_ROUTES: SeoRouteData[] = [
     ],
   },
   {
-    path: '/3-bhk-kiwale',
-    slug: '3-bhk-kiwale',
-    navLabel: '3 BHK in Kiwale',
-    title: '3 BHK Flats in Kiwale, Pimpri-Chinchwad | Serenia by House of Jets',
+    path: '/serenia-3-bhk-kiwale',
+    slug: 'serenia-3-bhk-kiwale',
+    navLabel: 'Serenia 3 BHK',
+    title: 'Serenia by House of Jets — 3 BHK Residences in Kiwale, Pune',
     metaDescription:
       'Spacious 3 BHK residences at Serenia by House of Jets, Kiwale (956–962 sq ft RERA carpet, ₹1.35–₹1.40 Cr* all-in) with 2 covered parkings. MahaRERA PM1260002602794.',
-    canonicalUrl: 'https://sereniabyhouseofjets.in/3-bhk-kiwale',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-3-bhk-kiwale',
     eyebrow: '3 BHK Family Collection · Pimpri-Chinchwad',
     h1: '3 BHK Grand Residences in Kiwale, Pimpri-Chinchwad',
     intro:
@@ -130,13 +130,13 @@ export const SEO_ROUTES: SeoRouteData[] = [
     ],
   },
   {
-    path: '/simplex-sky-villas',
-    slug: 'simplex-sky-villas',
-    navLabel: 'Tower C Sky Simplexes',
-    title: '4 BHK & 6 BHK Sky Simplexes in Kiwale | Tower C, Serenia by House of Jets',
+    path: '/serenia-sky-villas-simplex',
+    slug: 'serenia-sky-villas-simplex',
+    navLabel: 'Serenia Sky Simplexes',
+    title: 'Serenia by House of Jets — Tower C Sky Simplexes (4 & 6 BHK)',
     metaDescription:
-      'Exclusive 2+2 (4 BHK) and 3+3 (6 BHK) dual-level Simplex sky homes on every floor of Tower C at Serenia, Kiwale, Pimpri-Chinchwad. By private presentation.',
-    canonicalUrl: 'https://sereniabyhouseofjets.in/simplex-sky-villas',
+      'Exclusive 2+2 (4 BHK) and 3+3 (6 BHK) dual-level Simplex sky homes on every floor of Tower C at Serenia by House of Jets, Kiwale, Pimpri-Chinchwad.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-sky-villas-simplex',
     eyebrow: 'Tower C Exclusive · Dual-Level Sky Villas',
     h1: '2+2 (4 BHK) & 3+3 (6 BHK) Sky Simplexes in Tower C',
     intro:
@@ -179,18 +179,18 @@ export const SEO_ROUTES: SeoRouteData[] = [
       {
         question: 'How can I view Simplex floor plans and pricing?',
         answer:
-          'Simplex carpet areas, pricing, and multi-car parking allocations are presented privately by our relationship manager Rishabh (+91 74153 22403).',
+          'Simplex carpet areas, pricing, and multi-car parking allocations are presented privately by our relationship manager Rishabh (+91 77440 09295).',
       },
     ],
   },
   {
-    path: '/kiwale-connectivity-guide',
-    slug: 'kiwale-connectivity-guide',
-    navLabel: 'Kiwale Locality Guide',
-    title: 'Kiwale, Pimpri-Chinchwad Locality & Connectivity Guide | Serenia',
+    path: '/serenia-kiwale-location',
+    slug: 'serenia-kiwale-location',
+    navLabel: 'Serenia Location Guide',
+    title: 'Serenia by House of Jets — Kiwale Location & Connectivity Guide',
     metaDescription:
-      'Explore Kiwale near Mukai Chowk, Pimpri-Chinchwad: Mumbai–Pune Expressway (NH 48), Hinjewadi IT Park (8–10 km), Ravet, Akurdi, and Pimpri Metro connectivity.',
-    canonicalUrl: 'https://sereniabyhouseofjets.in/kiwale-connectivity-guide',
+      'Location and connectivity for Serenia by House of Jets near Mukai Chowk, Kiwale: Mumbai–Pune Expressway (NH 48), Hinjewadi IT Park (8–10 km), and Pimpri Metro.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-kiwale-location',
     eyebrow: 'Locality & Infrastructure · Pimpri-Chinchwad',
     h1: 'Living in Kiwale: Mukai Chowk & Expressway Connectivity',
     intro:
@@ -237,13 +237,13 @@ export const SEO_ROUTES: SeoRouteData[] = [
     ],
   },
   {
-    path: '/flats-near-ravet-kiwale',
-    slug: 'flats-near-ravet-kiwale',
-    navLabel: 'Flats Near Ravet',
-    title: 'Flats Near Ravet & Kiwale, PCMC | Serenia by House of Jets',
+    path: '/serenia-near-ravet-kiwale',
+    slug: 'serenia-near-ravet-kiwale',
+    navLabel: 'Serenia Near Ravet',
+    title: 'Serenia by House of Jets — Residences Near Ravet & Kiwale, PCMC',
     metaDescription:
-      'Looking for 2 & 3 BHK flats in Ravet or Kiwale, PCMC? Discover Serenia by House of Jets (~1 km from Ravet) across 10 acres with 9 high-rise towers. MahaRERA PM1260002602794.',
-    canonicalUrl: 'https://sereniabyhouseofjets.in/flats-near-ravet-kiwale',
+      'Discover Serenia by House of Jets (~1 km from Ravet) across 10 acres with 9 high-rise towers in Kiwale, PCMC. 2 & 3 BHK residences. MahaRERA PM1260002602794.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-near-ravet-kiwale',
     eyebrow: 'Ravet – Kiwale Micro-Market · PCMC',
     h1: 'Luxury 2 & 3 BHK Flats Near Ravet, Pimpri-Chinchwad',
     intro:
@@ -290,13 +290,13 @@ export const SEO_ROUTES: SeoRouteData[] = [
     ],
   },
   {
-    path: '/luxury-flats-pcmc-chinchwad',
-    slug: 'luxury-flats-pcmc-chinchwad',
-    navLabel: 'PCMC & Chinchwad',
-    title: 'Luxury High-Rise Flats in PCMC & Chinchwad | Serenia by House of Jets',
+    path: '/serenia-luxury-residences-pcmc',
+    slug: 'serenia-luxury-residences-pcmc',
+    navLabel: 'Serenia in PCMC',
+    title: 'Serenia by House of Jets — Luxury High-Rise Residences in PCMC',
     metaDescription:
-      'Explore luxury 2, 3, 4 & 6 BHK high-rise residences in PCMC & Chinchwad at Serenia by House of Jets, Kiwale. 10-acre estate, tallest tower, MahaRERA PM1260002602794.',
-    canonicalUrl: 'https://sereniabyhouseofjets.in/luxury-flats-pcmc-chinchwad',
+      'Explore luxury 2, 3, 4 & 6 BHK high-rise residences in PCMC & Chinchwad at Serenia by House of Jets, Kiwale. 10-acre estate, MahaRERA PM1260002602794.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-luxury-residences-pcmc',
     eyebrow: 'PCMC & Chinchwad Flagship · Pimpri-Chinchwad',
     h1: 'Luxury High-Rise Living in Pimpri-Chinchwad (PCMC)',
     intro:
@@ -343,13 +343,13 @@ export const SEO_ROUTES: SeoRouteData[] = [
     ],
   },
   {
-    path: '/house-of-jets-pune',
-    slug: 'house-of-jets-pune',
-    navLabel: 'House of Jets Pune',
-    title: 'House of Jets Pune Real Estate | Jeetendra, Ekta & Tusshar Kapoor — Serenia',
+    path: '/serenia-by-house-of-jets',
+    slug: 'serenia-by-house-of-jets',
+    navLabel: 'Serenia by House of Jets',
+    title: 'Serenia by House of Jets — Jeetendra, Ekta & Tusshar Kapoor, Pune',
     metaDescription:
-      'Discover House of Jets Pune real estate by Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor & Shobha Kapoor (J-E-T-S). Explore Serenia in Kiwale, PCMC. MahaRERA PM1260002602794.',
-    canonicalUrl: 'https://sereniabyhouseofjets.in/house-of-jets-pune',
+      'Discover Serenia by House of Jets in Kiwale, PCMC — promoted by Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor & Shobha Kapoor (J-E-T-S). MahaRERA PM1260002602794.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-by-house-of-jets',
     eyebrow: 'Promoter Pedigree · House of JETS',
     h1: 'House of Jets Pune: Luxury Real Estate by the Kapoor Family',
     intro:
@@ -375,7 +375,7 @@ export const SEO_ROUTES: SeoRouteData[] = [
         heading: 'Verified Governance & Architectural Precision',
         body: 'Every residence at Serenia is planned by Abhikalpan Architects & Planners, Pune, and registered under MahaRERA No. PM1260002602794.',
         bullets: [
-          'Dedicated relationship desk led by Rishabh (+91 74153 22403)',
+          'Dedicated relationship desk led by Rishabh (+91 77440 09295)',
           'Full MahaRERA verification available on maharera.maharashtra.gov.in',
           'Priority EOI window open for Tower C',
         ],
@@ -396,13 +396,13 @@ export const SEO_ROUTES: SeoRouteData[] = [
     ],
   },
   {
-    path: '/flats-near-hinjewadi-expressway',
-    slug: 'flats-near-hinjewadi-expressway',
-    navLabel: 'Near Hinjewadi & Expressway',
-    title: 'Flats Near Hinjewadi IT Park & Mumbai–Pune Expressway | Serenia Kiwale',
+    path: '/serenia-near-hinjewadi-expressway',
+    slug: 'serenia-near-hinjewadi-expressway',
+    navLabel: 'Serenia Near Hinjewadi',
+    title: 'Serenia by House of Jets — Near Hinjewadi & Mumbai–Pune Expressway',
     metaDescription:
-      '2 & 3 BHK luxury flats 8–10 km from Hinjewadi IT Park and right at the Mumbai–Pune Expressway (NH 48) in Kiwale, PCMC. Serenia by House of Jets from ₹95 Lakh*.',
-    canonicalUrl: 'https://sereniabyhouseofjets.in/flats-near-hinjewadi-expressway',
+      '2 & 3 BHK residences 8–10 km from Hinjewadi IT Park and at the Mumbai–Pune Expressway (NH 48) in Kiwale, PCMC at Serenia by House of Jets from ₹95 Lakh*.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-near-hinjewadi-expressway',
     eyebrow: 'IT Corridor & Expressway Living',
     h1: 'Homes Minutes From the Expressway & Hinjewadi IT Park',
     intro:

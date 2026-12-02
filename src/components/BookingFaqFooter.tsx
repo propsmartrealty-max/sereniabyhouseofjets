@@ -10,6 +10,7 @@ import {
 import { useSiteContent } from '../context/ContentContext';
 import { SEO_ROUTES } from '../data/seoRoutes';
 import { Reveal } from './Reveal';
+import { submitEnquiry } from '../utils/submitEnquiry';
 
 interface BookingFaqFooterProps {
   onOpenEnquiry: (interest?: string) => void;
@@ -25,12 +26,30 @@ export function BookingFaqFooter({ onOpenEnquiry, onNavigate }: BookingFaqFooter
   const [honeypot, setHoneypot] = useState('');
   const [interest, setInterest] = useState(enquirySection.interestOptions[0] || '');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (honeypot) return;
-    const cleanedPhone = phone.replace(/[\s\-()+]/g, '');
-    if (name.trim().length < 2 || cleanedPhone.length < 10) return;
+    if (submitting) return;
+    setError(null);
+    setSubmitting(true);
+
+    const result = await submitEnquiry({
+      name,
+      phone,
+      email,
+      interest,
+      honeypot,
+      source: 'Footer Enquiry Form',
+    });
+
+    setSubmitting(false);
+    if (result.ignored) return;
+    if (!result.ok) {
+      setError(result.error || 'Unable to submit your enquiry.');
+      return;
+    }
     setSubmitted(true);
   };
 
@@ -259,11 +278,21 @@ export function BookingFaqFooter({ onOpenEnquiry, onNavigate }: BookingFaqFooter
                       </select>
                     </div>
 
+                    {error && (
+                      <p
+                        role="alert"
+                        className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700"
+                      >
+                        {error}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0B3B3F] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#145055] transition-colors cursor-pointer"
+                      disabled={submitting}
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0B3B3F] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF7F2] hover:bg-[#145055] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span>{enquirySection.submitLabel}</span>
+                      <span>{submitting ? 'Submitting...' : enquirySection.submitLabel}</span>
                       <ArrowUpRight className="h-4 w-4 text-[#C8A464]" />
                     </button>
 
@@ -300,7 +329,17 @@ export function BookingFaqFooter({ onOpenEnquiry, onNavigate }: BookingFaqFooter
 
             <div className="flex flex-wrap gap-6 text-xs uppercase tracking-[0.14em]">
               {navigation.links.map((link) => (
-                <a key={link.href} href={link.href} className="hover:text-[#C8A464]">
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate(link.href);
+                    }
+                  }}
+                  className="hover:text-[#C8A464]"
+                >
                   {link.label}
                 </a>
               ))}
