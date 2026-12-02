@@ -269,7 +269,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     phone: '+91 77440 09295',
     phoneHref: 'tel:+917744009295',
     whatsappHref:
-      'https://wa.me/917744009295?text=Hello%20Rishabh%2C%20I%20would%20like%20to%20schedule%20a%20private%20briefing%20for%20Serenia%20at%20Kiwale.',
+      'https://wa.me/917744009295?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Serenia%20by%20House%20of%20Jets%20at%20Kiwale%2C%20Pune.',
     logoLight: '/images/logo/mark-light-sm.png',
   },
   navigation: {
