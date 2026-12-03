@@ -201,8 +201,7 @@ for (const route of SEO_ROUTES) {
 
   html = html.replace(/<main[\s\S]*?<\/main>/, preRenderedMain);
 
-  const routeDir = path.join(distDir, route.slug);
-  fs.mkdirSync(routeDir, { recursive: true });
-  fs.writeFileSync(path.join(routeDir, 'index.html'), html);
-  console.log(`Generated static SEO shell: dist/${route.slug}/index.html`);
+  const routeHtmlPath = path.join(distDir, `${route.slug}.html`);
+  fs.writeFileSync(routeHtmlPath, html);
+  console.log(`Generated static SEO page: dist/${route.slug}.html`);
 }

@@ -65,11 +65,19 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const path = url.pathname.toLowerCase();
   const ua = (request.headers.get('user-agent') || '').toLowerCase();
 
-  // 1. Canonicalize www, .pages.dev, and http:// to https://sereniabyhouseofjets.in
-  if (REDIRECT_HOSTS.has(host) || (host === CANONICAL_HOST && url.protocol === 'http:')) {
+  // 1. Canonicalize www, .pages.dev, http://, and trailing slashes on non-root paths -> https://sereniabyhouseofjets.in
+  const hasTrailingSlash = url.pathname.length > 1 && url.pathname.endsWith('/');
+  if (
+    REDIRECT_HOSTS.has(host) ||
+    (host === CANONICAL_HOST && url.protocol === 'http:') ||
+    hasTrailingSlash
+  ) {
     const target = new URL(request.url);
     target.protocol = 'https:';
     target.hostname = CANONICAL_HOST;
+    if (hasTrailingSlash) {
+      target.pathname = url.pathname.replace(/\/+$/, '') || '/';
+    }
     return Response.redirect(target.toString(), 301);
   }
 
