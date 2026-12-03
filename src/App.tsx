@@ -13,9 +13,9 @@ import { SeoLandingPage } from './components/SeoLandingPage';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SEO_ROUTES } from './data/seoRoutes';
 
-const HOME_TITLE = 'Serenia at Kiwale — High-Rise Residences & Sky Simplexes by House of Jets';
+const HOME_TITLE = 'Serenia Kiwale by House of Jets | Luxury Project in Kiwale, Pune';
 const HOME_DESC =
-  'Ten acres of elevated living in Kiwale, Pimpri-Chinchwad. Explore 2 & 3 BHK residences and dual-level Tower C Simplex homes by House of Jets. MahaRERA PM1260002602794.';
+  'Serenia Kiwale by House of Jets (Serenia Jets) — 10-acre luxury residential project in Kiwale, Pimpri-Chinchwad, Pune by Jitendra (Jeetendra) Kapoor, Shobha Kapoor, Ekta Kapoor & Tusshar Kapoor. 2 & 3 BHK & Tower C Sky Simplexes. MahaRERA PM1260002602794.';
 
 const SECTION_ROUTES: Record<string, string> = {
   '/design': 'highlights',

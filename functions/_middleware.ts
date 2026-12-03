@@ -58,6 +58,36 @@ const BLOCKED_PROBE_PREFIXES = [
   '/config.php',
 ];
 
+const KNOWN_PAGE_PATHS = new Set([
+  '/',
+  '/design',
+  '/homes',
+  '/plans',
+  '/sky-villas',
+  '/podium',
+  '/neighbourhood',
+  '/queries',
+  '/enquire',
+  '/serenia-2-bhk-kiwale',
+  '/serenia-3-bhk-kiwale',
+  '/serenia-sky-villas-simplex',
+  '/serenia-kiwale-location',
+  '/serenia-near-ravet-kiwale',
+  '/serenia-luxury-residences-pcmc',
+  '/serenia-by-house-of-jets',
+  '/serenia-near-hinjewadi-expressway',
+  '/2-bhk-kiwale',
+  '/3-bhk-kiwale',
+  '/simplex-sky-villas',
+  '/kiwale-connectivity-guide',
+  '/flats-near-ravet-kiwale',
+  '/luxury-flats-pcmc-chinchwad',
+  '/house-of-jets-pune',
+  '/flats-near-hinjewadi-expressway',
+]);
+
+const STATIC_PREFIXES = ['/assets/', '/images/', '/fonts/', '/data/', '/cdn-cgi/'];
+
 export const onRequest: PagesFunction<Env> = async (context) => {
   const request = context.request;
   const url = new URL(request.url);
@@ -90,6 +120,22 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const isWhitelistedCrawler = WHITELISTED_CRAWLERS.some((bot) => ua.includes(bot));
   if (!isWhitelistedCrawler && BLOCKED_SCANNER_UAS.some((scanner) => ua.includes(scanner))) {
     return new Response('Forbidden', { status: 403 });
+  }
+
+  // 3b. Prevent Soft-404s by returning HTTP 404 for unknown extensionless routes
+  const isStaticAsset =
+    STATIC_PREFIXES.some((prefix) => path.startsWith(prefix)) || /\.[a-z0-9]{1,8}$/i.test(path);
+  if (!isStaticAsset && !KNOWN_PAGE_PATHS.has(path)) {
+    return new Response(
+      `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Page Not Found | Serenia by House of Jets</title></head><body style="font-family:system-ui,sans-serif;max-width:640px;margin:80px auto;padding:24px;color:#142021;"><h1>Page Not Found</h1><p>The page you requested does not exist on Serenia by House of Jets.</p><p><a href="https://sereniabyhouseofjets.in/">Return to Serenia Kiwale Home</a></p></body></html>`,
+      {
+        status: 404,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      }
+    );
   }
 
   const response = await context.next();
