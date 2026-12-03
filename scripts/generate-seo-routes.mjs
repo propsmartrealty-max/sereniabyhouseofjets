@@ -22,6 +22,7 @@ function escapeAttr(str) {
 
 for (const route of SEO_ROUTES) {
   let html = templateHtml;
+  const heroImgUrl = `https://sereniabyhouseofjets.in${route.heroImage}`;
 
   html = html.replace(
     /<title>[\s\S]*?<\/title>/,
@@ -55,11 +56,42 @@ for (const route of SEO_ROUTES) {
     /<meta\s+property="og:description"[^>]*>/,
     `<meta property="og:description" content="${escapeAttr(route.metaDescription)}" />`
   );
+  html = html.replace(
+    /<meta\s+property="og:image"[^>]*>/,
+    `<meta property="og:image" content="${heroImgUrl}" />`
+  );
 
-  // Inject route-specific BreadcrumbList + FAQPage JSON-LD
+  html = html.replace(
+    /<meta\s+name="twitter:title"[^>]*>/,
+    `<meta name="twitter:title" content="${escapeAttr(route.title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/>/,
+    `<meta name="twitter:description" content="${escapeAttr(route.metaDescription)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"[^>]*>/,
+    `<meta name="twitter:image" content="${heroImgUrl}" />`
+  );
+
+  // Inject route-specific Organization + ApartmentComplex + BreadcrumbList + WebPage + FAQPage JSON-LD
   const routeSchema = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': ['Organization', 'RealEstateAgent'],
+        '@id': 'https://sereniabyhouseofjets.in/#org',
+        name: 'Serenia by House of Jets',
+        alternateName: ['Serenia Kiwale', 'Serenia Jets', 'House of Jets', 'House of Jitendra Kapoor'],
+        url: 'https://sereniabyhouseofjets.in/',
+        telephone: '+917744009295',
+        founder: [
+          { '@type': 'Person', name: 'Jeetendra Kapoor', alternateName: 'Jitendra Kapoor' },
+          { '@type': 'Person', name: 'Shobha Kapoor' },
+          { '@type': 'Person', name: 'Ekta Kapoor' },
+          { '@type': 'Person', name: 'Tusshar Kapoor', alternateName: 'Tushar Kapoor' },
+        ],
+      },
       {
         '@type': 'BreadcrumbList',
         '@id': `${route.canonicalUrl}#breadcrumb`,
@@ -86,6 +118,10 @@ for (const route of SEO_ROUTES) {
         description: route.metaDescription,
         isPartOf: { '@id': 'https://sereniabyhouseofjets.in/#website' },
         breadcrumb: { '@id': `${route.canonicalUrl}#breadcrumb` },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: heroImgUrl,
+        },
         inLanguage: 'en-IN',
       },
       {
@@ -108,14 +144,62 @@ for (const route of SEO_ROUTES) {
     `<script type="application/ld+json">\n${JSON.stringify(routeSchema, null, 2)}\n    </script>`
   );
 
-  const noscriptBlock = `<noscript>
-        <main style="max-width:860px;margin:40px auto;padding:24px;font-family:sans-serif;line-height:1.6;">
-          <h1>${escapeAttr(route.h1)}</h1>
-          <p>${escapeAttr(route.intro)}</p>
-          <p>MahaRERA Registration: PM1260002602794 | Call: +91 77440 09295</p>
-        </main>
-      </noscript>`;
-  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscriptBlock);
+  // Pre-render full semantic HTML inside #root so search engines index all route content immediately
+  const highlightsHtml = route.highlights
+    .map((h) => `<li><strong>${escapeAttr(h.label)}:</strong> ${escapeAttr(h.value)}</li>`)
+    .join('\n          ');
+
+  const sectionsHtml = route.sections
+    .map(
+      (sec) => `
+        <section>
+          <h2>${escapeAttr(sec.heading)}</h2>
+          <p>${escapeAttr(sec.body)}</p>
+          <ul>
+            ${sec.bullets.map((b) => `<li>${escapeAttr(b)}</li>`).join('\n            ')}
+          </ul>
+        </section>`
+    )
+    .join('\n');
+
+  const faqsHtml = route.faqs
+    .map(
+      (f) => `
+          <div>
+            <h3>${escapeAttr(f.question)}</h3>
+            <p>${escapeAttr(f.answer)}</p>
+          </div>`
+    )
+    .join('\n');
+
+  const relatedLinksHtml = SEO_ROUTES.filter((r) => r.slug !== route.slug)
+    .map((r) => `<li><a href="${r.path}">${escapeAttr(r.navLabel)}</a></li>`)
+    .join('\n          ');
+
+  const preRenderedMain = `<main style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;line-height:1.65;color:#142021;">
+        <nav aria-label="Breadcrumb"><a href="/">Serenia by House of Jets</a> / <span>${escapeAttr(route.navLabel)}</span></nav>
+        <p>${escapeAttr(route.eyebrow)}</p>
+        <h1>${escapeAttr(route.h1)}</h1>
+        <p>${escapeAttr(route.intro)}</p>
+        <ul>
+          ${highlightsHtml}
+        </ul>
+        ${sectionsHtml}
+        <section>
+          <h2>Frequently Asked Questions — Serenia by House of Jets</h2>
+          ${faqsHtml}
+        </section>
+        <section>
+          <h2>More About Serenia by House of Jets, Kiwale</h2>
+          <ul>
+            <li><a href="/">Serenia by House of Jets — Home</a></li>
+            ${relatedLinksHtml}
+          </ul>
+        </section>
+        <p>Promoted by House of Jets (Jitendra / Jeetendra Kapoor, Shobha Kapoor, Ekta Kapoor, Tusshar Kapoor). MahaRERA Registration: PM1260002602794 | WhatsApp: +91 77440 09295</p>
+      </main>`;
+
+  html = html.replace(/<main[\s\S]*?<\/main>/, preRenderedMain);
 
   const routeDir = path.join(distDir, route.slug);
   fs.mkdirSync(routeDir, { recursive: true });

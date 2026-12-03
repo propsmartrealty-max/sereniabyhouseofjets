@@ -346,14 +346,14 @@ export const SEO_ROUTES: SeoRouteData[] = [
     path: '/serenia-by-house-of-jets',
     slug: 'serenia-by-house-of-jets',
     navLabel: 'Serenia by House of Jets',
-    title: 'Serenia by House of Jets — Jeetendra, Ekta & Tusshar Kapoor, Pune',
+    title: 'Serenia by House of Jets — Jitendra, Shobha, Ekta & Tusshar Kapoor',
     metaDescription:
-      'Discover Serenia by House of Jets in Kiwale, PCMC — promoted by Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor & Shobha Kapoor (J-E-T-S). MahaRERA PM1260002602794.',
+      'Discover Serenia by House of Jets (Serenia Kiwale / Serenia Jets) — promoted by Jitendra (Jeetendra) Kapoor, Shobha Kapoor, Ekta Kapoor & Tusshar Kapoor. MahaRERA PM1260002602794.',
     canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-by-house-of-jets',
     eyebrow: 'Promoter Pedigree · House of JETS',
-    h1: 'House of Jets Pune: Luxury Real Estate by the Kapoor Family',
+    h1: 'Serenia by House of Jets: Jitendra, Shobha, Ekta & Tusshar Kapoor',
     intro:
-      'House of Jets (J-E-T-S — Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor) brings its signature standard of design, scale, and trust to Pune’s western corridor with Serenia at Kiwale, Pimpri-Chinchwad.',
+      'House of Jets (J-E-T-S — Jitendra Kapoor / Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor) brings its signature standard of design, scale, and trust to Pune’s western corridor with Serenia Kiwale (Serenia Jets) in Pimpri-Chinchwad.',
     heroImage: '/images/developers-ekta-tushar.webp',
     highlights: [
       { label: 'Brand Heritage', value: 'J · E · T · S' },
@@ -363,8 +363,8 @@ export const SEO_ROUTES: SeoRouteData[] = [
     ],
     sections: [
       {
-        heading: 'The J-E-T-S Philosophy in Pune Real Estate',
-        body: 'Named after the initials of Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor, House of Jets focuses on landmark architectural scale, thoughtful hospitality, and enduring residential value.',
+        heading: 'The J-E-T-S Philosophy at Serenia Kiwale',
+        body: 'Named after the initials of Jitendra (Jeetendra) Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor, House of Jets focuses on landmark architectural scale, thoughtful hospitality, and enduring residential value at Serenia Kiwale.',
         bullets: [
           '10-acre masterplan with 9 high-rise towers and 1,800+ residences',
           'Code-named Celebrity, Tower C introduces dual-level Simplexes on every floor',
@@ -384,9 +384,9 @@ export const SEO_ROUTES: SeoRouteData[] = [
     recommendedInterest: '2+2 Simplex (4 BHK · C Tower)',
     faqs: [
       {
-        question: 'Who is behind House of Jets in Pune?',
+        question: 'Who is behind Serenia by House of Jets in Kiwale, Pune?',
         answer:
-          'House of Jets is the luxury real estate brand associated with Bollywood celebrities Jeetendra Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor (J-E-T-S).',
+          'Serenia Kiwale (Serenia Jets) is developed by House of Jets, the luxury real estate brand of Jitendra (Jeetendra) Kapoor, Shobha Kapoor, Ekta Kapoor, and Tusshar Kapoor (J-E-T-S).',
       },
       {
         question: 'What is House of Jets’ flagship project in Pune?',
