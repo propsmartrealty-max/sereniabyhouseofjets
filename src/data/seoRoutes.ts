@@ -448,4 +448,216 @@ export const SEO_ROUTES: SeoRouteData[] = [
       },
     ],
   },
+  {
+    path: '/serenia-floor-plans-kiwale',
+    slug: 'serenia-floor-plans-kiwale',
+    navLabel: 'Serenia Floor Plans',
+    title: 'Serenia by House of JETS Floor Plans & Carpet Areas | Kiwale, PCMC',
+    metaDescription:
+      'View verified 2 BHK (674–678 sq ft carpet), 3 BHK (956–962 sq ft carpet), and Tower C Sky Simplex floor plans at Serenia by House of JETS, Kiwale PCMC.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-floor-plans-kiwale',
+    eyebrow: 'Architectural Layouts · Abhikalpan Architects, Pune',
+    h1: 'Serenia by House of JETS Floor Plans & RERA Carpet Areas',
+    intro:
+      'Every floorplate at Serenia Kiwale is crafted by Abhikalpan Architects & Planners for zero-waste circulation, cross-ventilation, and generous balcony sit-outs across 2 BHK, 3 BHK, and Tower C Sky Simplex residences.',
+    heroImage: '/images/plans/typical-floor-plan-c-tower.webp',
+    highlights: [
+      { label: '2 BHK Carpet / Gross', value: '674–678 / 746–750 sq ft' },
+      { label: '3 BHK Carpet / Gross', value: '956–962 / 1,036–1,042 sq ft' },
+      { label: 'Tower C Simplexes', value: '2+2 (4 BHK) & 3+3 (6 BHK)' },
+      { label: 'Master Architect', value: 'Abhikalpan, Pune' },
+    ],
+    sections: [
+      {
+        heading: '2 BHK & 3 BHK High-Efficiency Floorplates',
+        body: 'Three dedicated 2 BHK unit types (746, 749, and 750 sq ft gross) and three 3 BHK unit types (1,036, 1,038, and 1,042 sq ft gross) ensure natural daylight and Vastu-compliant orientations.',
+        bullets: [
+          'Dedicated dry balcony & utility space with every kitchen',
+          'Full-width living room decks overlooking the 10-acre podium',
+          'Minimal corridor wastage with clear bedroom privacy',
+        ],
+      },
+      {
+        heading: 'Tower C (Celebrity) Typical Floorplate',
+        body: 'Tower C introduces dual-level 2+2 and 3+3 Sky Simplex residences on every floor, giving families villa-scale volume inside Kiwale’s flagship high-rise.',
+        bullets: [
+          'Two connected internal levels within one residence',
+          'High-speed passenger & service elevator cores',
+          'Full PDF floorplan dossier shared via private RM walkthrough',
+        ],
+      },
+    ],
+    recommendedInterest: '2 BHK Residence (₹95 L – ₹1 Cr*)',
+    faqs: [
+      {
+        question: 'Are the floor plans at Serenia by House of JETS RERA-approved?',
+        answer:
+          'Yes. All carpet areas (674–678 sq ft for 2 BHK and 956–962 sq ft for 3 BHK) correspond to MahaRERA Registration No. PM1260002602794.',
+      },
+      {
+        question: 'How can I download the Serenia Kiwale floor plan brochure?',
+        answer:
+          'Request the official PDF floor plan dossier via the enquiry form or WhatsApp +91 77440 09295 for immediate delivery.',
+      },
+    ],
+  },
+  {
+    path: '/serenia-price-list-kiwale',
+    slug: 'serenia-price-list-kiwale',
+    navLabel: 'Serenia Price List',
+    title: 'Serenia by House of JETS Price List & Packages | Kiwale, PCMC',
+    metaDescription:
+      'Transparent all-inclusive price list for Serenia by House of JETS, Kiwale PCMC: 2 BHK from ₹95 L–₹1 Cr* and 3 BHK from ₹1.35–₹1.40 Cr* with covered parking.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-price-list-kiwale',
+    eyebrow: 'Pricing & Priority Allotment · Kiwale, PCMC',
+    h1: 'Serenia by House of JETS Price List & Payment Milestones',
+    intro:
+      'Serenia Kiwale offers transparent all-inclusive residential packages in Pimpri-Chinchwad with covered car parking, construction-linked payment milestones, and priority Tower C EOI allotments.',
+    heroImage: '/images/tower-garden-view.webp',
+    highlights: [
+      { label: '2 BHK All-Inclusive', value: '₹95 Lakh – ₹1 Crore*' },
+      { label: '3 BHK All-Inclusive', value: '₹1.35 – ₹1.40 Crore*' },
+      { label: 'Tower C Sky Simplex', value: 'Private Cost Sheet' },
+      { label: 'Booking Window', value: 'Priority EOI Open' },
+    ],
+    sections: [
+      {
+        heading: 'All-Inclusive Value in Kiwale, PCMC',
+        body: 'Each package is structured for clarity across floor rise, orientation, and covered parking bays, backed by major nationalized and private home-loan banks.',
+        bullets: [
+          '1 covered parking bay with 2 BHK; 2 covered bays with 3 BHK',
+          'Construction-linked MahaRERA payment schedule',
+          'Zero hidden brokerage when booking via the official relationship desk',
+        ],
+      },
+      {
+        heading: '4-Step Priority Booking Process',
+        body: 'From initial dossier review to unit selection, every step at Serenia by House of JETS is guided by your dedicated Relationship Manager.',
+        bullets: [
+          'Step 1: Request floor plans & all-in cost sheet on WhatsApp (+91 77440 09295)',
+          'Step 2: Private site & sample flat walkthrough off Mukai Chowk, Kiwale',
+          'Step 3: Priority Expression of Interest (EOI) & preferred unit blocking',
+        ],
+      },
+    ],
+    recommendedInterest: '3 BHK Residence (₹1.35 – ₹1.40 Cr*)',
+    faqs: [
+      {
+        question: 'What is included in the Serenia Kiwale all-inclusive price?',
+        answer:
+          'The indicative all-inclusive range (₹95 L–₹1 Cr* for 2 BHK and ₹1.35–₹1.40 Cr* for 3 BHK) covers base consideration, floor rise, covered parking, and statutory charges as per the official cost sheet.',
+      },
+      {
+        question: 'Are home loans available for Serenia by House of JETS?',
+        answer:
+          'Yes, being MahaRERA-registered (PM1260002602794), the project is eligible for home loans from leading PSU and private banks.',
+      },
+    ],
+  },
+  {
+    path: '/serenia-amenities-podium',
+    slug: 'serenia-amenities-podium',
+    navLabel: 'Serenia Podium & Amenities',
+    title: 'Serenia by House of JETS Amenities & 10-Acre Podium | Kiwale, PCMC',
+    metaDescription:
+      'Explore 18+ resort amenities and the vehicle-free 10-acre landscaped podium at Serenia by House of JETS, Kiwale PCMC: clubhouse, pool, co-working lounge & EV bays.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-amenities-podium',
+    eyebrow: '10-Acre Vehicle-Free Podium · Kiwale, PCMC',
+    h1: 'Serenia by House of JETS Amenities & Landscaped Podium',
+    intro:
+      'Designed around a central vehicle-free podium, Serenia Kiwale dedicates expansive open acreage to resort-style leisure, wellness, co-working, and multi-generational community spaces.',
+    heroImage: '/images/podium-garden.webp',
+    highlights: [
+      { label: 'Estate Acreage', value: '10 Acres Gated' },
+      { label: 'Podium Design', value: '100% Vehicle-Free' },
+      { label: 'Curated Amenities', value: '18+ Lifestyle Zones' },
+      { label: 'EV Readiness', value: 'Covered Charging Bays' },
+    ],
+    sections: [
+      {
+        heading: 'Resort Clubhouse, Pool & Wellness Deck',
+        body: 'From morning lap swims to evening yoga decks, Serenia’s clubhouse and landscaped podium bring resort hospitality to everyday life in PCMC.',
+        bullets: [
+          'Temperature-friendly swimming pool, kids’ splash pool & poolside deck',
+          'Fully equipped gymnasium, indoor games arena & multipurpose hall',
+          'Jogging & cycling loops woven through shaded podium gardens',
+        ],
+      },
+      {
+        heading: 'Modern Work-From-Home & Family Spaces',
+        body: 'Built for hybrid IT professionals in Hinjewadi and PCMC, as well as children and senior citizens.',
+        bullets: [
+          'Air-conditioned co-working lounge & quiet reading pods',
+          'Dedicated children’s adventure play park & senior citizen sit-outs',
+          '24x7 CCTV perimeter security & EV-ready covered parking',
+        ],
+      },
+    ],
+    recommendedInterest: '2 BHK Residence (₹95 L – ₹1 Cr*)',
+    faqs: [
+      {
+        question: 'Is the podium at Serenia by House of JETS vehicle-free?',
+        answer:
+          'Yes. Vehicular movement is restricted to the periphery and basement/podium-underneath parking levels, keeping the central landscaped podium safe for children and seniors.',
+      },
+      {
+        question: 'Does Serenia Kiwale have a co-working space and EV charging?',
+        answer:
+          'Yes, both a dedicated co-working lounge and EV charging infrastructure in covered parking bays are part of the masterplan.',
+      },
+    ],
+  },
+  {
+    path: '/serenia-maharera-possession-reviews',
+    slug: 'serenia-maharera-possession-reviews',
+    navLabel: 'Serenia MahaRERA & Details',
+    title: 'Serenia by House of JETS MahaRERA PM1260002602794 & Project Details',
+    metaDescription:
+      'Official MahaRERA PM1260002602794 verification, promoter details (Jitendra, Shobha, Ekta & Tusshar Kapoor), and buyer guide for Serenia by House of JETS, Kiwale PCMC.',
+    canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-maharera-possession-reviews',
+    eyebrow: 'Verified Governance · MahaRERA PM1260002602794',
+    h1: 'Serenia by House of JETS: MahaRERA & Project Verification',
+    intro:
+      'Transparency and regulatory compliance sit at the core of Serenia Kiwale. Verify the project’s official MahaRERA registration, architectural team, and promoter credentials before booking.',
+    heroImage: '/images/aerial-view.webp',
+    highlights: [
+      { label: 'MahaRERA Number', value: 'PM1260002602794' },
+      { label: 'Promoter Group', value: 'House of JETS (Kapoor Family)' },
+      { label: 'Architects', value: 'Abhikalpan, Pune' },
+      { label: 'Location', value: 'Off Mukai Chowk, Kiwale PCMC' },
+    ],
+    sections: [
+      {
+        heading: 'MahaRERA Registration & Legal Clarity',
+        body: 'Serenia by House of Jets is officially registered under MahaRERA No. PM1260002602794, ensuring statutory disclosures, escrow compliance, and RERA-defined carpet areas.',
+        bullets: [
+          'Verify directly on maharera.maharashtra.gov.in using ID PM1260002602794',
+          'RERA carpet areas: 674–678 sq ft (2 BHK) and 956–962 sq ft (3 BHK)',
+          'Clear title 10-acre land parcel off Mukai Chowk, Kiwale, PCMC',
+        ],
+      },
+      {
+        heading: 'Why Buyers Choose Serenia Kiwale in PCMC',
+        body: 'Combining the Kapoor family’s House of JETS heritage (Jitendra / Jeetendra Kapoor, Shobha Kapoor, Ekta Kapoor, Tusshar Kapoor) with PCMC’s premier expressway gateway.',
+        bullets: [
+          'Direct NH 48 Mumbai–Pune Expressway access & 8–10 km to Hinjewadi',
+          '9 high-rise towers with Tower C Celebrity Sky Simplexes',
+          'Direct official desk support on +91 77440 09295',
+        ],
+      },
+    ],
+    recommendedInterest: '2+2 Simplex (4 BHK · C Tower)',
+    faqs: [
+      {
+        question: 'What is the official MahaRERA registration number of Serenia by House of JETS?',
+        answer:
+          'The official MahaRERA registration number is PM1260002602794, verifiable on the official MahaRERA portal.',
+      },
+      {
+        question: 'Who are the promoters behind House of JETS at Serenia Kiwale?',
+        answer:
+          'House of JETS stands for Jitendra (Jeetendra) Kapoor, Ekta Kapoor, Tusshar Kapoor, and Shobha Kapoor.',
+      },
+    ],
+  },
 ];
