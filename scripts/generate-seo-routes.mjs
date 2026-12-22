@@ -179,8 +179,11 @@ for (const route of SEO_ROUTES) {
   );
 
   // Pre-render full semantic HTML inside #root so search engines index all route content immediately
-  const highlightsHtml = route.highlights
-    .map((h) => `<li><strong>${escapeAttr(h.label)}:</strong> ${escapeAttr(h.value)}</li>`)
+  const highlightsRows = route.highlights
+    .map(
+      (h) =>
+        `<tr><th scope="row">${escapeAttr(h.label)}</th><td>${escapeAttr(h.value)}</td></tr>`
+    )
     .join('\n          ');
 
   const sectionsHtml = route.sections
@@ -211,14 +214,18 @@ for (const route of SEO_ROUTES) {
     .join('\n          ');
 
   const preRenderedMain = `<main style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;line-height:1.65;color:#142021;">
-        <nav aria-label="Breadcrumb"><a href="/">Serenia by House of Jets</a> / <span>${escapeAttr(route.navLabel)}</span></nav>
-        <p>${escapeAttr(route.eyebrow)}</p>
-        <h1>${escapeAttr(route.h1)}</h1>
-        <p>${escapeAttr(route.intro)}</p>
-        <ul>
-          ${highlightsHtml}
-        </ul>
-        ${sectionsHtml}
+        <nav aria-label="Breadcrumb"><a href="/">Serenia by House of JETS</a> / <span>${escapeAttr(route.navLabel)}</span></nav>
+        <article>
+          <p>${escapeAttr(route.eyebrow)}</p>
+          <h1>${escapeAttr(route.h1)}</h1>
+          <p>${escapeAttr(route.intro)}</p>
+          <table>
+            <tbody>
+              ${highlightsRows}
+            </tbody>
+          </table>
+          ${sectionsHtml}
+        </article>
         <section>
           <h2>Frequently Asked Questions — Serenia by House of Jets</h2>
           ${faqsHtml}

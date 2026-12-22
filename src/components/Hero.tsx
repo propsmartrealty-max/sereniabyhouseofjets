@@ -31,6 +31,8 @@ export function Hero({ onOpenEnquiry, onNavigate }: HeroProps) {
         <img
           src={hero.backgroundImage}
           alt={`${meta.fullTitle} — ${meta.locationShort}`}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-center animate-ken-burns"
         />
 
