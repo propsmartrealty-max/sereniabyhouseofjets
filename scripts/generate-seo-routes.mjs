@@ -2,16 +2,22 @@ import fs from 'fs';
 import path from 'path';
 import esbuild from 'esbuild';
 
-const out = esbuild.buildSync({
-  entryPoints: ['src/data/seoRoutes.ts'],
-  bundle: true,
-  write: false,
-  format: 'cjs',
-});
+function loadRoutes(entryPoint, exportName) {
+  const out = esbuild.buildSync({
+    entryPoints: [entryPoint],
+    bundle: true,
+    write: false,
+    format: 'cjs',
+  });
+  const mod = { exports: {} };
+  new Function('module', 'exports', out.outputFiles[0].text)(mod, mod.exports);
+  return mod.exports[exportName];
+}
 
-const mod = { exports: {} };
-new Function('module', 'exports', out.outputFiles[0].text)(mod, mod.exports);
-const SEO_ROUTES = mod.exports.SEO_ROUTES;
+const SEO_ROUTES = [
+  ...loadRoutes('src/data/seoRoutes.ts', 'SEO_ROUTES'),
+  ...loadRoutes('src/data/editorialContent.ts', 'EDITORIAL_ROUTES'),
+];
 
 const distDir = path.resolve('dist');
 const templateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
@@ -136,6 +142,27 @@ for (const route of SEO_ROUTES) {
           },
         })),
       },
+      ...(route.kind === 'article'
+        ? [
+            {
+              '@type': 'BlogPosting',
+              '@id': `${route.canonicalUrl}#article`,
+              headline: route.h1,
+              description: route.metaDescription,
+              image: heroImgUrl,
+              datePublished: route.publishedAt || '2026-12-22',
+              dateModified: route.publishedAt || '2026-12-22',
+              author: {
+                '@type': 'Organization',
+                name: route.author || 'Serenia Editorial Desk',
+                url: 'https://sereniabyhouseofjets.in/',
+              },
+              publisher: { '@id': 'https://sereniabyhouseofjets.in/#org' },
+              mainEntityOfPage: { '@id': `${route.canonicalUrl}#webpage` },
+              inLanguage: 'en-IN',
+            },
+          ]
+        : []),
     ],
   };
 

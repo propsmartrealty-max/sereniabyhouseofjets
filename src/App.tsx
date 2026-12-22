@@ -12,6 +12,9 @@ import { ContentStudioModal } from './components/ContentStudioModal';
 import { SeoLandingPage } from './components/SeoLandingPage';
 import { ScrollProgress } from './components/ScrollProgress';
 import { SEO_ROUTES } from './data/seoRoutes';
+import { EDITORIAL_ROUTES } from './data/editorialContent';
+
+const ALL_ROUTES = [...SEO_ROUTES, ...EDITORIAL_ROUTES];
 
 const HOME_TITLE = 'Serenia Kiwale by House of Jets | Luxury Project in Kiwale, Pune';
 const HOME_DESC =
@@ -67,7 +70,7 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const activeRoute = SEO_ROUTES.find((r) => r.path === currentPath);
+  const activeRoute = ALL_ROUTES.find((r) => r.path === currentPath);
 
   useEffect(() => {
     const title = activeRoute ? activeRoute.title : HOME_TITLE;

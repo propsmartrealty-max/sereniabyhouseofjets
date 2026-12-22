@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useSiteContent } from '../context/ContentContext';
 import { SEO_ROUTES } from '../data/seoRoutes';
+import { EDITORIAL_ROUTES } from '../data/editorialContent';
 import { Reveal } from './Reveal';
 import { submitEnquiry } from '../utils/submitEnquiry';
 
@@ -352,6 +353,28 @@ export function BookingFaqFooter({ onOpenEnquiry, onNavigate }: BookingFaqFooter
               Residence Guides:
             </span>
             {SEO_ROUTES.map((route) => (
+              <a
+                key={route.path}
+                href={route.path}
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate(route.path);
+                  }
+                }}
+                className="text-[#FAF7F2]/75 hover:text-[#E2CB9E] transition-colors"
+              >
+                {route.navLabel}
+              </a>
+            ))}
+          </div>
+
+          {/* Internal Projects, Blogs, Articles, Artifacts & Master FAQ */}
+          <div className="py-5 border-b border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+            <span className="uppercase tracking-[0.18em] text-[#C8A464] text-[10px]">
+              Projects, Blogs &amp; Dossiers:
+            </span>
+            {EDITORIAL_ROUTES.map((route) => (
               <a
                 key={route.path}
                 href={route.path}

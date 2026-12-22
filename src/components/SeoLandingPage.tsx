@@ -1,7 +1,10 @@
 import { ArrowLeft, ArrowUpRight, Check, ChevronDown, MapPin, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { SeoRouteData, SEO_ROUTES } from '../data/seoRoutes';
+import { EDITORIAL_ROUTES } from '../data/editorialContent';
 import { useSiteContent } from '../context/ContentContext';
+
+const ALL_ROUTES = [...SEO_ROUTES, ...EDITORIAL_ROUTES];
 
 interface SeoLandingPageProps {
   route: SeoRouteData;
@@ -217,7 +220,7 @@ export function SeoLandingPage({ route, onNavigate, onOpenEnquiry }: SeoLandingP
             Explore Serenia Kiwale
           </p>
           <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {SEO_ROUTES.map((r) => (
+            {ALL_ROUTES.map((r) => (
               <a
                 key={r.path}
                 href={r.path}

@@ -2,6 +2,10 @@ export interface SeoRouteData {
   path: string;
   slug: string;
   navLabel: string;
+  kind?: 'guide' | 'project' | 'article' | 'artifact' | 'faq';
+  publishedAt?: string;
+  readTime?: string;
+  author?: string;
   title: string;
   metaDescription: string;
   canonicalUrl: string;
