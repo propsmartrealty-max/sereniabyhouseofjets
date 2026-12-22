@@ -71,6 +71,18 @@ export function SeoLandingPage({ route, onNavigate, onOpenEnquiry }: SeoLandingP
               <ShieldCheck className="h-3.5 w-3.5 text-[#C8A464]" />
               MahaRERA: {meta.reraNumber}
             </span>
+            {route.publishedAt && (
+              <>
+                <span className="text-white/25">|</span>
+                <span>Updated {route.publishedAt}</span>
+              </>
+            )}
+            {route.readTime && (
+              <>
+                <span className="text-white/25">|</span>
+                <span className="text-[#E2CB9E]">{route.readTime}</span>
+              </>
+            )}
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">

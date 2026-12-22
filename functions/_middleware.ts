@@ -169,6 +169,8 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       'X-Robots-Tag',
       'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     );
+    const canonicalPath = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '');
+    headers.set('Link', `<https://sereniabyhouseofjets.in${canonicalPath}>; rel="canonical"`);
   }
 
   // 5. Enforce hardened security headers at the Cloudflare edge

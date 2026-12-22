@@ -67,6 +67,13 @@ for (const route of SEO_ROUTES) {
     `<meta property="og:image" content="${heroImgUrl}" />`
   );
 
+  if (route.kind === 'article') {
+    html = html.replace(
+      /<meta\s+property="og:type"[^>]*>/,
+      `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${route.publishedAt || '2026-12-22'}" />\n    <meta property="article:author" content="${escapeAttr(route.author || 'Serenia Editorial Desk')}" />`
+    );
+  }
+
   html = html.replace(
     /<meta\s+name="twitter:title"[^>]*>/,
     `<meta name="twitter:title" content="${escapeAttr(route.title)}" />`
