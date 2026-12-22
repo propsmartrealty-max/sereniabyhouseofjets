@@ -16,7 +16,7 @@ import { EDITORIAL_ROUTES } from './data/editorialContent';
 
 const ALL_ROUTES = [...SEO_ROUTES, ...EDITORIAL_ROUTES];
 
-const HOME_TITLE = 'Serenia Kiwale by House of Jets | Luxury Project in Kiwale, Pune';
+const HOME_TITLE = 'Serenia by House of JETS | Kiwale, PCMC Pune';
 const HOME_DESC =
   'Serenia Kiwale by House of Jets (Serenia Jets) — 10-acre luxury residential project in Kiwale, Pimpri-Chinchwad, Pune by Jitendra (Jeetendra) Kapoor, Shobha Kapoor, Ekta Kapoor & Tusshar Kapoor. 2 & 3 BHK & Tower C Sky Simplexes. MahaRERA PM1260002602794.';
 
