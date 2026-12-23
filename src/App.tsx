@@ -6,6 +6,7 @@ import { HighlightsAndPricing } from './components/HighlightsAndPricing';
 import { FloorPlansAndSimplex } from './components/FloorPlansAndSimplex';
 import { AmenitiesAndGallery } from './components/AmenitiesAndGallery';
 import { DeveloperAndLocation } from './components/DeveloperAndLocation';
+import { KnowledgeHub } from './components/KnowledgeHub';
 import { BookingFaqFooter } from './components/BookingFaqFooter';
 import { EnquiryModal } from './components/EnquiryModal';
 import { ContentStudioModal } from './components/ContentStudioModal';
@@ -126,6 +127,7 @@ export function App() {
               <FloorPlansAndSimplex onOpenEnquiry={handleOpenEnquiry} />
               <AmenitiesAndGallery />
               <DeveloperAndLocation onOpenEnquiry={handleOpenEnquiry} />
+              <KnowledgeHub onNavigate={navigate} />
               <BookingFaqFooter onOpenEnquiry={handleOpenEnquiry} onNavigate={navigate} />
             </>
           )}
