@@ -7,7 +7,7 @@ export const EDITORIAL_ROUTES: SeoRouteData[] = [
     slug: 'serenia-tower-c-celebrity',
     navLabel: 'Tower C · Celebrity',
     kind: 'project',
-    title: 'Tower C (Celebrity) at Serenia by House of JETS, Kiwale | Sky Simplexes',
+    title: 'Tower C Celebrity Wing at Serenia by House of JETS, Kiwale',
     metaDescription:
       'Explore Tower C (Celebrity) — the flagship high-rise inside Serenia by House of JETS, Kiwale, PCMC featuring dual-level 2+2 (4 BHK) and 3+3 (6 BHK) Sky Simplexes on every floor.',
     canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-tower-c-celebrity',
@@ -178,7 +178,7 @@ export const EDITORIAL_ROUTES: SeoRouteData[] = [
     publishedAt: '2026-12-22',
     readTime: '5 min read',
     author: 'Serenia Editorial Desk',
-    title: 'Inside House of JETS: Jitendra, Shobha, Ekta & Tusshar Kapoor’s Serenia Kiwale',
+    title: 'Design Philosophy & Hospitality Vision of House of JETS | Serenia',
     metaDescription:
       'Discover how House of JETS — founded by Jitendra (Jeetendra) Kapoor, Shobha Kapoor, Ekta Kapoor & Tusshar Kapoor — envisioned Serenia in Kiwale, PCMC, Pune.',
     canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-house-of-jets-kapoor-family-vision',
@@ -292,7 +292,7 @@ export const EDITORIAL_ROUTES: SeoRouteData[] = [
     publishedAt: '2026-12-22',
     readTime: '5 min read',
     author: 'Serenia Editorial Desk',
-    title: 'Abhikalpan Architecture & Vastu Floorplans at Serenia by House of JETS',
+    title: 'Vastu & Zero-Waste Engineering by Abhikalpan | Serenia Kiwale',
     metaDescription:
       'Explore how Abhikalpan Architects & Planners designed zero-waste, Vastu-aligned 2 BHK, 3 BHK, and Tower C Sky Simplex floorplans at Serenia by House of JETS, Kiwale.',
     canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-vastu-architecture-abhikalpan',
@@ -350,7 +350,7 @@ export const EDITORIAL_ROUTES: SeoRouteData[] = [
     publishedAt: '2026-12-22',
     readTime: '4 min read',
     author: 'Serenia Editorial Desk',
-    title: 'Mukai Chowk & NH 48 Living: Commuter Lifestyle at Serenia Kiwale',
+    title: 'Mumbai–Pune Weekend & Hybrid WFH Living at Serenia Kiwale',
     metaDescription:
       'Discover how living at Serenia by House of JETS off Mukai Chowk, Kiwale transforms daily commutes to Hinjewadi IT Park, PCMC, and Mumbai via NH 48.',
     canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-expressway-commuter-lifestyle-kiwale',
@@ -407,7 +407,7 @@ export const EDITORIAL_ROUTES: SeoRouteData[] = [
     publishedAt: '2026-12-22',
     readTime: '5 min read',
     author: 'Serenia Editorial Desk',
-    title: '2+2 & 3+3 Sky Simplexes Explained | Serenia Tower C Celebrity, Kiwale',
+    title: 'Simplex vs Duplex vs Penthouse: Tower C Sky Simplex Review | Serenia',
     metaDescription:
       'Everything you need to know about the dual-level 2+2 (4 BHK) and 3+3 (6 BHK) Sky Simplex residences in Tower C Celebrity at Serenia by House of JETS, Kiwale.',
     canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-tower-c-celebrity-sky-simplex-review',

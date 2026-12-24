@@ -58,8 +58,7 @@ const BLOCKED_PROBE_PREFIXES = [
   '/config.php',
 ];
 
-const KNOWN_PAGE_PATHS = new Set([
-  '/',
+const SECTION_SCROLL_PATHS = new Set([
   '/design',
   '/homes',
   '/plans',
@@ -68,6 +67,11 @@ const KNOWN_PAGE_PATHS = new Set([
   '/neighbourhood',
   '/queries',
   '/enquire',
+]);
+
+const KNOWN_PAGE_PATHS = new Set([
+  '/',
+  ...SECTION_SCROLL_PATHS,
   '/serenia-2-bhk-kiwale',
   '/serenia-3-bhk-kiwale',
   '/serenia-sky-villas-simplex',
@@ -109,19 +113,26 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const path = url.pathname.toLowerCase();
   const ua = (request.headers.get('user-agent') || '').toLowerCase();
 
-  // 1. Canonicalize www, .pages.dev, http://, and trailing slashes on non-root paths -> https://sereniabyhouseofjets.in
+  // 1. Canonicalize www, .pages.dev, http://, .html extensions, and trailing slashes -> https://sereniabyhouseofjets.in
   const hasTrailingSlash = url.pathname.length > 1 && url.pathname.endsWith('/');
+  const hasHtmlExt = path.endsWith('.html');
   if (
     REDIRECT_HOSTS.has(host) ||
     (host === CANONICAL_HOST && url.protocol === 'http:') ||
-    hasTrailingSlash
+    hasTrailingSlash ||
+    hasHtmlExt
   ) {
     const target = new URL(request.url);
     target.protocol = 'https:';
     target.hostname = CANONICAL_HOST;
-    if (hasTrailingSlash) {
-      target.pathname = url.pathname.replace(/\/+$/, '') || '/';
+    let nextPath = url.pathname;
+    if (hasHtmlExt) {
+      nextPath = nextPath.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
     }
+    if (nextPath.length > 1 && nextPath.endsWith('/')) {
+      nextPath = nextPath.replace(/\/+$/, '');
+    }
+    target.pathname = nextPath || '/';
     return Response.redirect(target.toString(), 301);
   }
 
@@ -155,9 +166,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const response = await context.next();
   const headers = new Headers(response.headers);
 
-  // 4. Indexing directives: block preview subdomains & studio query, allow canonical pages
+  // 4. Indexing directives: block preview subdomains, studio query, and section-scroll aliases
   if (host.endsWith('.pages.dev') || url.searchParams.has('studio')) {
     headers.set('X-Robots-Tag', 'noindex, nofollow');
+  } else if (SECTION_SCROLL_PATHS.has(path)) {
+    headers.set('X-Robots-Tag', 'noindex, follow');
+    headers.set('Link', '<https://sereniabyhouseofjets.in/>; rel="canonical"');
   } else if (path === '/sitemap.xml') {
     headers.set('Content-Type', 'application/xml; charset=utf-8');
     headers.set('Cache-Control', 'public, max-age=3600');
