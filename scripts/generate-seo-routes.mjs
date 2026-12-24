@@ -219,34 +219,62 @@ for (const route of SEO_ROUTES) {
     .map((r) => `<li><a href="${r.path}">${escapeAttr(r.navLabel)}</a></li>`)
     .join('\n          ');
 
-  const preRenderedMain = `<main style="max-width:960px;margin:0 auto;padding:48px 24px;font-family:system-ui,sans-serif;line-height:1.65;color:#142021;">
+  const publishedMeta = route.publishedAt
+    ? `<p><time datetime="${escapeAttr(route.publishedAt)}">${escapeAttr(route.publishedAt)}</time>${route.readTime ? ` · ${escapeAttr(route.readTime)}` : ''}</p>`
+    : '';
+
+  const preRenderedRoot = `<div id="root">
+      <header style="max-width:960px;margin:0 auto;padding:24px 24px 0;font-family:system-ui,sans-serif;">
+        <nav aria-label="Primary navigation">
+          <a href="/">Serenia by House of JETS</a> ·
+          <a href="/serenia-2-bhk-kiwale">2 BHK</a> ·
+          <a href="/serenia-3-bhk-kiwale">3 BHK</a> ·
+          <a href="/serenia-tower-c-celebrity">Tower C Sky Simplexes</a> ·
+          <a href="/serenia-floor-plans-kiwale">Floor Plans</a> ·
+          <a href="/serenia-price-list-kiwale">Price List</a> ·
+          <a href="/serenia-kiwale-location">Location</a> ·
+          <a href="/serenia-complete-faqs">FAQs</a>
+        </nav>
+      </header>
+      <main style="max-width:960px;margin:0 auto;padding:32px 24px;font-family:system-ui,sans-serif;line-height:1.65;color:#142021;">
         <nav aria-label="Breadcrumb"><a href="/">Serenia by House of JETS</a> / <span>${escapeAttr(route.navLabel)}</span></nav>
         <article>
           <p>${escapeAttr(route.eyebrow)}</p>
           <h1>${escapeAttr(route.h1)}</h1>
+          ${publishedMeta}
           <p>${escapeAttr(route.intro)}</p>
+          <figure>
+            <img src="${escapeAttr(route.heroImage)}" alt="${escapeAttr(route.h1)}" width="1200" height="675" />
+            <figcaption>${escapeAttr(route.navLabel)} — Serenia by House of JETS, Kiwale PCMC</figcaption>
+          </figure>
           <table>
             <tbody>
               ${highlightsRows}
             </tbody>
           </table>
           ${sectionsHtml}
+          <section>
+            <h2>Frequently Asked Questions — Serenia by House of JETS</h2>
+            ${faqsHtml}
+          </section>
         </article>
-        <section>
-          <h2>Frequently Asked Questions — Serenia by House of Jets</h2>
-          ${faqsHtml}
-        </section>
-        <section>
-          <h2>More About Serenia by House of Jets, Kiwale</h2>
-          <ul>
-            <li><a href="/">Serenia by House of Jets — Home</a></li>
-            ${relatedLinksHtml}
-          </ul>
-        </section>
-        <p>Promoted by House of Jets (Jitendra / Jeetendra Kapoor, Shobha Kapoor, Ekta Kapoor, Tusshar Kapoor). MahaRERA Registration: PM1260002602794 | WhatsApp: +91 77440 09295</p>
-      </main>`;
+        <aside aria-label="Related Serenia Guides">
+          <nav aria-label="More About Serenia by House of JETS, Kiwale">
+            <h2>More About Serenia by House of JETS, Kiwale</h2>
+            <ul>
+              <li><a href="/">Serenia by House of JETS — Home</a></li>
+              ${relatedLinksHtml}
+            </ul>
+          </nav>
+        </aside>
+      </main>
+      <footer style="max-width:960px;margin:0 auto;padding:0 24px 48px;font-family:system-ui,sans-serif;color:#142021;">
+        <address>Off Mukai Chowk, Kiwale, Pimpri-Chinchwad (PCMC), Pune 412101 · WhatsApp &amp; Enquiries: <a href="tel:+917744009295">+91 77440 09295</a></address>
+        <p>Promoted by House of JETS (Jitendra / Jeetendra Kapoor, Shobha Kapoor, Ekta Kapoor, Tusshar Kapoor). MahaRERA Registration: PM1260002602794</p>
+      </footer>
+    </div>`;
 
-  html = html.replace(/<main[\s\S]*?<\/main>/, preRenderedMain);
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/, `${preRenderedRoot}\n    <script type="module"`);
 
   const routeHtmlPath = path.join(distDir, `${route.slug}.html`);
   fs.writeFileSync(routeHtmlPath, html);
