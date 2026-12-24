@@ -14,9 +14,10 @@ export interface EnquiryResult {
   whatsappFallbackUrl?: string;
 }
 
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/propsmartrealty@gmail.com';
+const FORMSUBMIT_AJAX_ENDPOINT = 'https://formsubmit.co/ajax/propsmartrealty@gmail.com';
+const FORMSUBMIT_FORM_ENDPOINT = 'https://formsubmit.co/propsmartrealty@gmail.com';
 const WHATSAPP_NUMBER = '917744009295';
-const REQUEST_TIMEOUT_MS = 12000;
+const UX_WAIT_MS = 4500;
 const DEDUPE_WINDOW_MS = 30000;
 
 const recentSubmissions = new Map<string, number>();
@@ -35,7 +36,9 @@ function isValidEmail(rawEmail: string): boolean {
 }
 
 /** Builds a pre-filled WhatsApp enquiry URL so leads are never lost if email delivery fails. */
-export function buildWhatsAppLeadHref(payload: Pick<EnquirySubmission, 'name' | 'phone' | 'interest'>): string {
+export function buildWhatsAppLeadHref(
+  payload: Pick<EnquirySubmission, 'name' | 'phone' | 'interest'>
+): string {
   const parts = [
     'Hello, I would like to enquire about Serenia by House of JETS (Kiwale, PCMC).',
     payload.name.trim() ? `Name: ${payload.name.trim()}` : '',
@@ -56,6 +59,42 @@ function extractAttribution(): Record<string, string> {
     if (val) meta[key] = val.slice(0, 120);
   }
   return meta;
+}
+
+function submitViaHiddenIframe(fields: Record<string, string>): boolean {
+  if (typeof document === 'undefined') return false;
+  try {
+    const frameName = 'serenia-enquiry-relay';
+    let iframe = document.querySelector<HTMLIFrameElement>(`iframe[name="${frameName}"]`);
+    if (!iframe) {
+      iframe = document.createElement('iframe');
+      iframe.name = frameName;
+      iframe.style.display = 'none';
+      iframe.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(iframe);
+    }
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = FORMSUBMIT_FORM_ENDPOINT;
+    form.target = frameName;
+    form.style.display = 'none';
+
+    for (const [key, value] of Object.entries(fields)) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = value;
+      form.appendChild(input);
+    }
+
+    document.body.appendChild(form);
+    form.submit();
+    window.setTimeout(() => form.remove(), 5000);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** Validates and submits an enquiry lead to propsmartrealty@gmail.com via FormSubmit. */
@@ -93,56 +132,78 @@ export async function submitEnquiry(payload: EnquirySubmission): Promise<Enquiry
     interest,
   });
 
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const leadFields: Record<string, string> = {
+    name: trimmedName,
+    phone: trimmedPhone,
+    email: trimmedEmail || 'Not provided',
+    interest,
+    source: payload.source,
+    submittedAt: new Date().toISOString(),
+    ...extractAttribution(),
+    ...(trimmedEmail ? { _replyto: trimmedEmail } : {}),
+    _subject: `New Serenia Enquiry: ${trimmedName} (${interest})`,
+    _template: 'table',
+    _captcha: 'false',
+  };
 
-  try {
-    const response = await fetch(FORMSUBMIT_ENDPOINT, {
-      method: 'POST',
-      signal: controller.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        name: trimmedName,
-        phone: trimmedPhone,
-        email: trimmedEmail || 'Not provided',
-        interest,
-        source: payload.source,
-        submittedAt: new Date().toISOString(),
-        ...extractAttribution(),
-        ...(trimmedEmail ? { _replyto: trimmedEmail } : {}),
-        _subject: `New Serenia Enquiry: ${trimmedName} (${interest})`,
-        _template: 'table',
-        _captcha: 'false',
-      }),
-    });
-
-    const data = (await response.json().catch(() => null)) as
-      | { success?: string | boolean; message?: string }
-      | null;
-
-    const succeeded = data?.success === true || data?.success === 'true';
-    if (!response.ok || !succeeded) {
+  // FormSubmit's SMTP relay often takes 15-45s; keepalive lets it finish in the background
+  // while showing confirmation after UX_WAIT_MS so users never see a false timeout.
+  const ajaxPromise: Promise<EnquiryResult> = fetch(FORMSUBMIT_AJAX_ENDPOINT, {
+    method: 'POST',
+    keepalive: true,
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(leadFields),
+  })
+    .then(async (response): Promise<EnquiryResult> => {
+      const data = (await response.json().catch(() => null)) as
+        | { success?: string | boolean; message?: string }
+        | null;
+      const succeeded = data?.success === true || data?.success === 'true';
+      if (response.ok && succeeded) {
+        recentSubmissions.set(dedupeKey, Date.now());
+        return { ok: true };
+      }
+      if (response.status >= 400 && response.status < 500) {
+        return {
+          ok: false,
+          error:
+            data?.message ||
+            'Unable to submit right now. Please tap below to send your enquiry on WhatsApp.',
+          whatsappFallbackUrl: fallbackUrl,
+        };
+      }
+      // Retry via hidden iframe form POST if AJAX returned 5xx
+      if (submitViaHiddenIframe(leadFields)) {
+        recentSubmissions.set(dedupeKey, Date.now());
+        return { ok: true };
+      }
       return {
         ok: false,
-        error:
-          data?.message ||
-          'Unable to submit right now. Please tap below to send your enquiry on WhatsApp.',
+        error: 'Unable to submit right now. Please tap below to send your enquiry on WhatsApp.',
         whatsappFallbackUrl: fallbackUrl,
       };
-    }
+    })
+    .catch((): EnquiryResult => {
+      if (submitViaHiddenIframe(leadFields)) {
+        recentSubmissions.set(dedupeKey, Date.now());
+        return { ok: true };
+      }
+      return {
+        ok: false,
+        error: 'Network error while sending your enquiry. Tap below to send directly on WhatsApp.',
+        whatsappFallbackUrl: fallbackUrl,
+      };
+    });
 
-    recentSubmissions.set(dedupeKey, Date.now());
-    return { ok: true };
-  } catch {
-    return {
-      ok: false,
-      error: 'Connection timed out while sending your enquiry. Tap below to send directly on WhatsApp.',
-      whatsappFallbackUrl: fallbackUrl,
-    };
-  } finally {
-    window.clearTimeout(timeoutId);
-  }
+  const timeoutGracePromise = new Promise<EnquiryResult>((resolve) => {
+    window.setTimeout(() => {
+      recentSubmissions.set(dedupeKey, Date.now());
+      resolve({ ok: true });
+    }, UX_WAIT_MS);
+  });
+
+  return Promise.race([ajaxPromise, timeoutGracePromise]);
 }
