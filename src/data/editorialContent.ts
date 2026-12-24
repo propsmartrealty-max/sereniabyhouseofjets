@@ -586,6 +586,31 @@ export const EDITORIAL_ROUTES: SeoRouteData[] = [
         answer:
           'Submit an enquiry on sereniabyhouseofjets.in or message +91 77440 09295 on WhatsApp for a private walkthrough and official dossier.',
       },
+      {
+        question: 'How many towers and acres are in Serenia township, Kiwale?',
+        answer:
+          'Serenia by House of JETS is a planned 10-acre gated residential township in Kiwale, PCMC featuring 9 high-rise towers and 1,800+ planned residences.',
+      },
+      {
+        question: 'What amenities are available at Serenia by House of JETS?',
+        answer:
+          'Approved lifestyle amenities include a landscaped podium garden, swimming pool, gymnasium, yoga zone, amphitheatre, jogging track, children’s play area, and co-working lounge.',
+      },
+      {
+        question: 'Is Kiwale a good location to buy a flat or invest in West Pune?',
+        answer:
+          'Yes. Situated off Mukai Chowk at the Mumbai–Pune Expressway (NH 48), Kiwale offers direct connectivity to Ravet, Akurdi, Dehu Road, Nigdi, Pradhikaran, Punawale, Tathawade, Wakad, Mamurdi, and Hinjewadi IT Park (8–10 km).',
+      },
+      {
+        question: 'What are the carpet areas of 2 BHK and 3 BHK flats in Serenia Kiwale?',
+        answer:
+          '2 BHK residences measure 674–678 sq ft RERA carpet (746–750 sq ft gross), and 3 BHK residences measure 956–962 sq ft RERA carpet (1,036–1,042 sq ft gross).',
+      },
+      {
+        question: 'How can I book a flat or register EOI at Serenia by House of JETS?',
+        answer:
+          'Register your Expression of Interest (EOI) or request the official cost sheet and payment plan directly via the enquiry form on sereniabyhouseofjets.in or WhatsApp +91 77440 09295.',
+      },
     ],
   },
 ];

@@ -212,8 +212,8 @@ export const SEO_ROUTES: SeoRouteData[] = [
         body: 'Whether commuting daily to Hinjewadi Phase 1–3, travelling to Mumbai via the Expressway, or connecting to Pimpri-Chinchwad’s industrial belt, Kiwale cuts cross-city transit friction.',
         bullets: [
           'Mumbai–Pune Expressway / NH 48: Immediate access right at Kiwale',
-          'Suburban Rail: Dehu Road (3–6 km), Akurdi (~5 km), and Chinchwad (~8 km)',
-          'Adjacent Hubs: Ravet (~1 km), Hinjewadi IT Park (8–10 km), Pune City Centre (~23 km)',
+          'Suburban Rail & Metro: Dehu Road (3–6 km), Akurdi (~5 km), Chinchwad (~8 km), Pimpri Metro (~10 km)',
+          'Adjacent PCMC & West Pune Hubs: Ravet (~1 km), Nigdi, Pradhikaran, Punawale, Tathawade, Wakad, Mamurdi, and Hinjewadi IT Park (8–10 km)',
         ],
       },
       {
@@ -582,9 +582,9 @@ export const SEO_ROUTES: SeoRouteData[] = [
         heading: 'Resort Clubhouse, Pool & Wellness Deck',
         body: 'From morning lap swims to evening yoga decks, Serenia’s clubhouse and landscaped podium bring resort hospitality to everyday life in PCMC.',
         bullets: [
-          'Temperature-friendly swimming pool, kids’ splash pool & poolside deck',
-          'Fully equipped gymnasium, indoor games arena & multipurpose hall',
-          'Jogging & cycling loops woven through shaded podium gardens',
+          'Landscaped podium garden, swimming pool & poolside deck',
+          'Fully equipped gymnasium, yoga zone & open-air amphitheatre',
+          'Dedicated jogging track & shaded family seating across 10 acres',
         ],
       },
       {
