@@ -108,6 +108,13 @@ const STATIC_PREFIXES = ['/assets/', '/images/', '/fonts/', '/data/', '/cdn-cgi/
 
 export const onRequest: PagesFunction<Env> = async (context) => {
   const request = context.request;
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Method Not Allowed', {
+      status: 405,
+      headers: { Allow: 'GET, HEAD' },
+    });
+  }
+
   const url = new URL(request.url);
   const host = url.hostname.toLowerCase();
   const path = url.pathname.toLowerCase();
@@ -200,7 +207,9 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  headers.set('Origin-Agent-Cluster', '?1');
   headers.set('X-Permitted-Cross-Domain-Policies', 'none');
+  headers.delete('x-powered-by');
   headers.set(
     'Content-Security-Policy',
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
