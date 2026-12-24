@@ -185,6 +185,8 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     );
     const canonicalPath = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '');
     headers.set('Link', `<https://sereniabyhouseofjets.in${canonicalPath}>; rel="canonical"`);
+    headers.set('Vary', 'Accept-Encoding');
+    headers.set('X-DNS-Prefetch-Control', 'on');
   }
 
   // 5. Enforce hardened security headers at the Cloudflare edge

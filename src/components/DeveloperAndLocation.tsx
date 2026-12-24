@@ -27,6 +27,7 @@ export function DeveloperAndLocation({ onOpenEnquiry }: DeveloperAndLocationProp
                   src={developerSection.image}
                   alt={developerSection.imageCaption}
                   loading="lazy"
+                  decoding="async"
                   className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07272A] via-[#07272A]/80 to-transparent p-6 text-[#FAF7F2]">

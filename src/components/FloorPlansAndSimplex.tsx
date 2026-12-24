@@ -68,6 +68,7 @@ export function FloorPlansAndSimplex({ onOpenEnquiry }: FloorPlansAndSimplexProp
                       src={plan.image}
                       alt={plan.title}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute top-3 left-3 rounded-full bg-[#07272A]/85 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#E2CB9E]">

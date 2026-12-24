@@ -316,6 +316,10 @@ export function BookingFaqFooter({ onOpenEnquiry, onNavigate }: BookingFaqFooter
               <img
                 src={meta.logoLight}
                 alt={meta.fullTitle}
+                width={40}
+                height={40}
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-10 object-contain"
               />
               <div>
