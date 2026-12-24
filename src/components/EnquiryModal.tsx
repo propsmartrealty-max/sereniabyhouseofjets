@@ -21,6 +21,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialInterest) {
@@ -45,6 +46,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
     e.preventDefault();
     if (submitting) return;
     setError(null);
+    setFallbackUrl(null);
     setSubmitting(true);
 
     const result = await submitEnquiry({
@@ -60,6 +62,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
     if (result.ignored) return;
     if (!result.ok) {
       setError(result.error || 'Unable to submit your enquiry.');
+      setFallbackUrl(result.whatsappFallbackUrl || null);
       return;
     }
     setSubmitted(true);
@@ -69,6 +72,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
     setSubmitted(false);
     setSubmitting(false);
     setError(null);
+    setFallbackUrl(null);
     setName('');
     setPhone('');
     setEmail('');
@@ -160,6 +164,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
                   <input
                     type="tel"
                     required
+                    maxLength={25}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={enquirySection.phonePlaceholder}
@@ -172,6 +177,7 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
                   </label>
                   <input
                     type="email"
+                    maxLength={120}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={enquirySection.emailPlaceholder}
@@ -201,12 +207,23 @@ export function EnquiryModal({ isOpen, initialInterest, onClose }: EnquiryModalP
               </div>
 
               {error && (
-                <p
+                <div
                   role="alert"
-                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700 space-y-2"
                 >
-                  {error}
-                </p>
+                  <p>{error}</p>
+                  {fallbackUrl && (
+                    <a
+                      href={fallbackUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#0B3B3F] underline"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      Send Enquiry via WhatsApp Instead
+                    </a>
+                  )}
+                </div>
               )}
 
               <button
