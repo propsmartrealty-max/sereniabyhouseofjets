@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/generate-seo-routes.mjs",
-    "preview": "vite preview"
+    "build": "tsc -b && vite build && node scripts/generate-seo-routes.mjs && node scripts/seo-audit.mjs",
+    "preview": "vite preview",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:indexnow": "node scripts/ping-indexnow.mjs",
+    "seo:gemini": "node scripts/gemini-seo-refresh.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",

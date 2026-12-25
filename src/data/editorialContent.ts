@@ -464,7 +464,7 @@ export const EDITORIAL_ROUTES: SeoRouteData[] = [
     slug: 'serenia-artifacts-dossiers',
     navLabel: 'Artifacts & Dossiers',
     kind: 'artifact',
-    title: 'Serenia by House of JETS Buyer Artifacts, Specs & Dossiers | Kiwale PCMC',
+    title: 'Serenia by House of JETS Buyer Artifacts & Dossiers | Kiwale PCMC',
     metaDescription:
       'Access verified project artifacts for Serenia by House of JETS, Kiwale PCMC: RERA carpet specs, floorplan dimensions, MahaRERA PM1260002602794 checklist & booking dossier.',
     canonicalUrl: 'https://sereniabyhouseofjets.in/serenia-artifacts-dossiers',
