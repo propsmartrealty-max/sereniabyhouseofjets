@@ -13,7 +13,7 @@ type HubFilter = 'all' | 'project' | 'article' | 'guide' | 'artifact';
 const ALL_HUB_ITEMS: SeoRouteData[] = [...EDITORIAL_ROUTES, ...SEO_ROUTES];
 
 const FILTER_TABS: { id: HubFilter; label: string }[] = [
-  { id: 'all', label: 'All Resources (22)' },
+  { id: 'all', label: 'All Resources (30)' },
   { id: 'project', label: 'Internal Projects' },
   { id: 'article', label: 'Blogs & Articles' },
   { id: 'guide', label: 'Residence & Locality Guides' },
